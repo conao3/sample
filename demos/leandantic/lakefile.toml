@@ -1,0 +1,10 @@
+name = "leandantic_demo"
+license = "Apache-2.0"
+
+[[require]]
+name = "leandantic"
+git = "https://github.com/conao3/lean-leandantic"
+rev = "v0.1.0"
+
+[[lean_lib]]
+name = "DemoBridge"

@@ -1,0 +1,1 @@
+{"name":"Leandantic","title":"Validate a JSON record","description":"Try an input against a Lean model. Compare strict and flexible validation and see exactly which fields fail.","version":"0.1.0","repo":"lean-leandantic","theme":"lilac"}

@@ -1,0 +1,11 @@
+name = "schemafits_demo"
+license = "Apache-2.0"
+defaultTargets = ["DemoBridge"]
+
+[[require]]
+name = "schemafits"
+git = "https://github.com/conao3/lean-schemafits"
+rev = "v0.1.1"
+
+[[lean_lib]]
+name = "DemoBridge"

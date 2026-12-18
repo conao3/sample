@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/conao3/lean-schemafits",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "3d01c7b85201f88a915d5bfbf6cad0d4a029cd54",
+   "name": "schemafits",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.1.1",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "schemafits_demo",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
