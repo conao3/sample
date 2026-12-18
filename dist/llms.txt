@@ -1,0 +1,18 @@
+# Sample by conao3
+
+> Try open source Lean 4 libraries in your browser. Split money, validate JSON and find breaking schema changes with your own inputs.
+
+[Browse the examples](https://sample.conao3.com/)
+
+## Examples
+
+- [leancents](https://sample.conao3.com/leancents/): Divide an amount evenly or by weight. See how leancents handles every last cent in USD and JPY.
+- [Leandantic](https://sample.conao3.com/leandantic/): Try an input against a Lean model. Compare strict and flexible validation and see exactly which fields fail.
+- [SchemaFits](https://sample.conao3.com/schemafits/): Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.
+
+## Resources
+
+- [Source code](https://github.com/conao3/sample)
+- [Author's notes](https://s.conao3.com/)
+- [More tools](https://s.conao3.com/sites/)
+- [Sitemap](https://sample.conao3.com/sitemap.xml)

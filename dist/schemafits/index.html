@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf8">
+  <meta name="author" content="conao3">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>SchemaFits | Compare two JSON schemas</title>
+  <link rel="canonical" href="https://sample.conao3.com/schemafits/">
+  <meta name="description" content="Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.">
+  <meta name="keywords" content="Lean 4, leanfran, SchemaFits, interactive examples">
+  <meta property="og:title" content="SchemaFits | Compare two JSON schemas">
+  <meta property="og:description" content="Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sample.conao3.com/schemafits/">
+  <meta property="og:image" content="https://sample.conao3.com/og/schemafits.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@conao_3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://sample.conao3.com/schemafits/","name":"SchemaFits","description":"Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.","image":"https://sample.conao3.com/og/schemafits.png","author":{"@type":"Person","name":"conao3","url":"https://s.conao3.com/"},"applicationCategory":"DeveloperApplication","operatingSystem":"Web","softwareVersion":"0.1.1"}</script>
+  <script type="module" crossorigin src="/schemafits/assets/index-DYWDCXGu.js"></script>
+  <link rel="stylesheet" crossorigin href="/schemafits/assets/index-CRGoIyiu.css">
+</head>
+<body>
+  <div id="root"><link rel="preload" as="image" href="/favicon.svg"/><link rel="preload" as="image" href="/icon.jpg"/><header class="mast"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""/>Sample</a><a href="https://s.conao3.com/" class="credit">by conao3</a><a class="source" href="https://github.com/conao3/sample/tree/master/demos/schemafits"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg> Source <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></header><main class="wrap" data-theme="sky"><div class="intro"><a class="back" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> All examples</a><a class="project" href="https://github.com/conao3/lean-schemafits/tree/v0.1.1">SchemaFits<!-- --> <span>v<!-- -->0.1.1</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><h1>Compare two JSON schemas</h1><p>Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.</p></div><div class="panel fits-demo"><div class="fits-toolbar"><h2>Request schemas</h2><button class="btn" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" id="react-aria-_R_8q_"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-right" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>Swap schemas</button></div><p class="fits-caption">Edit either JSON schema or choose a preset. The comparison runs automatically.</p><div class="fits-pair"><section class="fits-slot"><div class="label">Old schema</div><template></template><div class="react-aria-Select" data-rac=""><button id="react-aria-_R_55qH2_" class="btn fits-select" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="Old schema preset" aria-labelledby="react-aria-_R_55qH7_ react-aria-_R_55qH2_" aria-describedby="react-aria-_R_55qH5_ react-aria-_R_55qH6_" aria-haspopup="listbox" aria-expanded="false"><span id="react-aria-_R_55qH7_" class="react-aria-SelectValue" data-rac="">Standard order</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div style="border:0;clip:rect(0 0 0 0);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:fixed;width:1px;white-space:nowrap;top:0;left:0" aria-hidden="true" data-react-aria-prevent-focus="true" data-a11y-ignore="aria-hidden-focus" data-testid="hidden-select-container"><label><select tabindex="-1"><option value="" label=" "> </option><option value="0" selected="">Standard order</option><option value="1">Small order</option><option value="2">Bulk order</option><option value="3">No upper limit</option><option value="4">Fixed packs</option><option value="5">Accept any value</option><option value="6">Accept no values</option></select></label></div></div><textarea aria-label="Old schema" spellCheck="false" autoCapitalize="off" autoCorrect="off" rows="13">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;quantity&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;maximum&quot;: 10
+    }
+  },
+  &quot;required&quot;: [
+    &quot;quantity&quot;
+  ]
+}</textarea></section><section class="fits-slot"><div class="label">New schema</div><template></template><div class="react-aria-Select" data-rac=""><button id="react-aria-_R_59qH2_" class="btn fits-select" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="New schema preset" aria-labelledby="react-aria-_R_59qH7_ react-aria-_R_59qH2_" aria-describedby="react-aria-_R_59qH5_ react-aria-_R_59qH6_" aria-haspopup="listbox" aria-expanded="false"><span id="react-aria-_R_59qH7_" class="react-aria-SelectValue" data-rac="">Small order</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div style="border:0;clip:rect(0 0 0 0);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:fixed;width:1px;white-space:nowrap;top:0;left:0" aria-hidden="true" data-react-aria-prevent-focus="true" data-a11y-ignore="aria-hidden-focus" data-testid="hidden-select-container"><label><select tabindex="-1"><option value="" label=" "> </option><option value="0">Standard order</option><option value="1" selected="">Small order</option><option value="2">Bulk order</option><option value="3">No upper limit</option><option value="4">Fixed packs</option><option value="5">Accept any value</option><option value="6">Accept no values</option></select></label></div></div><textarea aria-label="New schema" spellCheck="false" autoCapitalize="off" autoCorrect="off" rows="13">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;quantity&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1,
+      &quot;maximum&quot;: 5
+    }
+  },
+  &quot;required&quot;: [
+    &quot;quantity&quot;
+  ]
+}</textarea></section></div><div role="status" aria-atomic="true"><div class="fits-verdict">Comparing schemas…</div></div></div><p class="local">Runs locally in your browser with <!-- -->SchemaFits<!-- --> / <!-- -->Lean → C → WebAssembly<!-- --> via <a href="https://github.com/conao3/lean-leanfran">leanfran</a></p></main><footer><div class="wrap"><a class="profile" href="https://s.conao3.com/"><img src="/icon.jpg" alt="" width="32" height="32"/>conao3</a><nav aria-label="More from conao3"><a href="https://s.conao3.com/">Blog</a><a href="https://s.conao3.com/en/portfolio/">Portfolio</a><a href="https://s.conao3.com/en/contributions/">Contributions</a><a href="https://s.conao3.com/sites/">Sites</a><a href="https://github.com/conao3/">GitHub</a><a href="https://x.com/conao_3">X</a></nav></div></footer></div>
+</body>
+</html>
