@@ -1,14 +1,14 @@
 .fits-demo .fits-toolbar,
 .fits-demo .fits-select,
 .fits-menu .fits-option,
-.fits-demo .fits-verdict {
+.fits-demo .fits-verdict-main {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 .fits-demo .fits-toolbar,
-.fits-demo .fits-verdict {
+.fits-demo .fits-verdict-main {
   flex-wrap: wrap;
 }
 .fits-demo .fits-toolbar h2 {
@@ -72,6 +72,9 @@
   overflow-wrap: anywhere;
 }
 .fits-demo .fits-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   border-radius: 12px;
   overflow-wrap: anywhere;
   border: 1px solid #b9ddca;
@@ -101,10 +104,31 @@
   flex-shrink: 0;
   margin-top: 1px;
 }
+.fits-demo .fits-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fits-demo .fits-badge {
+  font-size: .75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(25, 36, 31, .08);
+  color: inherit;
+}
 .fits-demo .fits-explanation p {
   margin: 4px 0 0;
   color: #3d4841;
   font-size: .9rem;
+}
+.fits-demo .fits-diagnostic code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .82rem;
+}
+.fits-demo .fits-minimality {
+  font-size: .82rem;
 }
 .fits-demo .fits-witness {
   max-width: 100%;
@@ -116,6 +140,26 @@
 .fits-demo .fits-witness code {
   font-size: .9375rem;
   font-weight: 600;
+}
+.fits-demo .fits-reverse {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(25, 36, 31, .1);
+  font-size: .84rem;
+  color: #3d4841;
+}
+.fits-demo .fits-reverse-label {
+  font-weight: 600;
+  color: #19241f;
+}
+.fits-demo .fits-reverse-witness {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .84rem;
+  font-weight: 600;
+  color: #19241f;
 }
 .fits-demo .fits-caption {
   margin: 14px 0 0;
