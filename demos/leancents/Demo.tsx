@@ -5,6 +5,14 @@ import { format } from 'leancents'
 import { calculate, initial, type Order } from './model'
 import './demo.css'
 
+const presets: { label: string, order: Partial<Order> }[] = [
+  { label: '2¢ for 4', order: { amount: '0.02', people: 4, weights: '1, 1, 1, 1' } },
+  { label: '2¢ by 2, 1, 1', order: { amount: '0.02', method: 'weighted', weights: '2, 1, 1' } },
+  { label: '5¢ by 0, 1, 1', order: { amount: '0.05', method: 'weighted', weights: '0, 1, 1' } },
+  { label: '¥1,000 by weight', order: { amount: '1000', currency: 'JPY', method: 'weighted', weights: '3, 2, 1' } },
+  { label: '-10¢ by 1, 1, 1', order: { amount: '-0.10', method: 'weighted', weights: '1, 1, 1' } },
+]
+
 export default function Demo() {
   const [order, setOrder] = useState<Order>(initial)
   const edit = (changes: Partial<Order>) => setOrder(old => ({ ...old, ...changes }))
@@ -67,13 +75,12 @@ export default function Demo() {
               <Input placeholder="3, 2, 1" maxLength={96} />
             </TextField>
           )}
-          <div className="money-examples">
-            <Button className="btn" onPress={() => setOrder({
-              ...initial, amount: '0.02', people: 4, weights: '1, 1, 1, 1',
-            })}>2¢ for 4</Button>
-            <Button className="btn" onPress={() => setOrder({
-              ...initial, amount: '1000', currency: 'JPY', method: 'weighted', weights: '3, 2, 1',
-            })}>¥1,000 by weight</Button>
+          <div className="money-examples" role="group" aria-label="Examples">
+            {presets.map(preset => (
+              <Button key={preset.label} className="btn" onPress={() => setOrder({ ...initial, ...preset.order })}>
+                {preset.label}
+              </Button>
+            ))}
           </div>
         </div>
         <div className="panel money-results" aria-live="polite" aria-atomic="true">
@@ -87,7 +94,8 @@ export default function Demo() {
               <ol className="money-bars">
                 {result.shares.map((share, index) => {
                   // Only bar lengths use floating point. Money stays in integer minor units.
-                  const ratio = result.money.amount === 0n ? 0 : Number(share.amount * 10000n / result.money.amount) / 100
+                  const ratio = result.money.amount === 0n ? 0
+                    : Math.max(0, Math.min(100, Number(share.amount * 10000n / result.money.amount) / 100))
                   return (
                     <li key={index}>
                       <div><span>Person {index + 1}{!equal && '  (' + result.weights[index] + ')'}</span>

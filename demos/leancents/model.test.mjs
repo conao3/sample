@@ -8,6 +8,13 @@ test('split and allocation place the last cents differently', () => {
   assert.deepEqual(calculate({ ...input, method: 'weighted' }).shares.map(v => v.amount), [1n, 0n, 1n, 0n])
 })
 
+test('weighted allocation breaks ties in order, skips zero weights and handles negative amounts', () => {
+  const usd = (amount, weights) => calculate({ ...initial, amount, method: 'weighted', weights }).shares.map(v => v.amount)
+  assert.deepEqual(usd('0.02', '2, 1, 1'), [1n, 1n, 0n])
+  assert.deepEqual(usd('0.05', '0, 1, 1'), [0n, 3n, 2n])
+  assert.deepEqual(usd('-0.10', '1, 1, 1'), [-4n, -3n, -3n])
+})
+
 test('retain every minor unit, including negative amounts beyond JS safe integers', () => {
   const negative = calculate({ ...initial, amount: '-9007199254740993.01' })
   assert.equal(negative.sum.amount, -900719925474099301n)
