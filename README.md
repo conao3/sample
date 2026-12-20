@@ -1,4 +1,4 @@
-# Sample
+# sample
 
 [Try the examples](https://sample.conao3.com/) with your own inputs. Each page calls the proved Lean code itself, compiled to TypeScript or WebAssembly, and runs in the browser. The site root opens the first example.
 
