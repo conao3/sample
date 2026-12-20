@@ -34,6 +34,8 @@
           catalog = pkgs.writeText "catalog.json" (
             builtins.toJSON (map (name: lib.importJSON (./demos + "/${name}/about.json")) demos)
           );
+          # The site root serves the first example with the site description.
+          home = builtins.head demos;
           webSource =
             src:
             lib.cleanSourceWith {
@@ -62,34 +64,44 @@
           page =
             name:
             let
-              dir = if name == "site" then ./site else ./demos + "/${name}";
+              dir = ./demos + "/${name}";
               package = lib.importJSON (dir + "/package.json");
             in
-            pkgs.buildNpmPackage {
-              pname = package.name;
-              inherit (package) version;
-              nodejs = pkgs.nodejs_24;
-              src = webSource dir;
-              npmDepsHash = lib.trim (builtins.readFile (dir + "/deps.hash"));
-              npmFlags = [ "--ignore-scripts" ];
-              postPatch = ''
-                cp -r ${webSource ./shared}/. .
-                ${lib.optionalString (name == "site") "cp ${catalog} catalog.json"}
-              '';
-              preBuild = ''
-                node --test
-              '';
-              installPhase = ''
-                runHook preInstall
-                cp -r dist "$out"
-                runHook postInstall
-              '';
-            };
-          pages = lib.genAttrs ([ "site" ] ++ demos) page;
+            pkgs.buildNpmPackage (
+              {
+                pname = package.name;
+                inherit (package) version;
+                nodejs = pkgs.nodejs_24;
+                src = webSource dir;
+                npmDepsHash = lib.trim (builtins.readFile (dir + "/deps.hash"));
+                npmFlags = [ "--ignore-scripts" ];
+                postPatch = ''
+                  cp -r ${webSource ./shared}/. .
+                  cp ${catalog} catalog.json
+                  cp ${./site/about.json} site.json
+                '';
+                preBuild = ''
+                  node --test
+                '';
+                installPhase = ''
+                  runHook preInstall
+                  cp -r dist "$out"
+                  ${lib.optionalString (name == home) ''install -D home/index.html "$home/index.html"''}
+                  runHook postInstall
+                '';
+              }
+              // lib.optionalAttrs (name == home) {
+                outputs = [
+                  "out"
+                  "home"
+                ];
+              }
+            );
+          pages = lib.genAttrs demos page;
           bundle = pkgs.runCommand "sample" { } ''
             mkdir "$out"
             cp -r ${./static}/. "$out/"
-            cp -r ${pages.site}/. "$out/"
+            cp ${pages.${home}.home}/index.html "$out/index.html"
             ${lib.concatMapStringsSep "\n" (name: ''cp -r ${pages.${name}} "$out/${name}"'') demos}
           '';
         in

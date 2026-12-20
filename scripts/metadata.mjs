@@ -1,5 +1,5 @@
 // From the repository root, regenerate after editing about.json or changing the routes:
-// npm install --prefix .claude-dev/metadata --no-save --ignore-scripts --no-audit --no-fund @fontsource/noto-sans-jp@5.3.2 @resvg/resvg-js@2.6.2 satori@0.67.1
+// npm install --prefix .claude-dev/metadata --no-save --ignore-scripts --no-audit --no-fund @fontsource/ibm-plex-sans@5.3.0 @resvg/resvg-js@2.6.2 satori@0.67.1
 // node scripts/metadata.mjs
 // The build only needs committed files. Run node scripts/metadata.mjs --check offline.
 import assert from 'node:assert/strict'
@@ -77,18 +77,17 @@ publish('_headers', `/*
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
 
-${cache(['/assets/*', '/fonts/*', ...slugs.map(slug => `/${slug}/assets/*`)], 'max-age=31536000, immutable')}
+${cache(['/fonts/*', ...slugs.map(slug => `/${slug}/assets/*`)], 'max-age=31536000, immutable')}
 ${cache(['/og/*'], 'max-age=3600, stale-while-revalidate=604800')}
 ${cache(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/icon.jpg'], 'max-age=86400, stale-while-revalidate=604800')}`)
 
+// The turnstile ⊢ reads as "proves" and stays legible at 16 px.
 const icon = radius => `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="${radius}" fill="#142b23"/>
-  <path d="M4 20L16 26L28 20V23L16 29L4 23Z" fill="#56c698"/>
-  <path d="M4 14L16 20L28 14V17L16 23L4 17Z" fill="#86e6b9"/>
-  <path d="M4 10L16 4L28 10L16 16Z" fill="#cdfde0"/>
+  <rect width="32" height="32" rx="${radius}" fill="#18181b"/>
+  <path d="M11 8v16M11 16h11" stroke="#ffffff" stroke-width="3" fill="none"/>
 </svg>
 `
-publish('favicon.svg', icon(7))
+publish('favicon.svg', icon(6))
 
 // ICO directory with separate PNG payloads for browser and desktop sizes.
 function ico(images) {
@@ -113,48 +112,41 @@ async function render() {
   const tools = createRequire(new URL('../.claude-dev/metadata/package.json', import.meta.url))
   const { Resvg } = tools('@resvg/resvg-js')
   const satori = tools('satori').default
-  const fonts = [400, 700].map(weight => ({
-    name: 'Noto Sans JP', weight,
-    data: readFileSync(tools.resolve(`@fontsource/noto-sans-jp/files/noto-sans-jp-latin-${weight}-normal.woff`)),
+  const fonts = [400, 600].map(weight => ({
+    name: 'IBM Plex Sans', weight,
+    data: readFileSync(tools.resolve(`@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-${weight}-normal.woff`)),
   }))
   const png = (svg, width) => new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng()
   writeFileSync('static/apple-touch-icon.png', png(icon(0), 180))
-  writeFileSync('static/favicon.ico', ico([16, 32].map(size => png(icon(7), size))))
+  writeFileSync('static/favicon.ico', ico([16, 32].map(size => png(icon(6), size))))
   mkdirSync('static/og', { recursive: true })
-  const avatar = 'data:image/jpeg;base64,' + readFileSync('static/icon.jpg').toString('base64')
+  const data = (type, bytes) => `data:${type};base64,` + Buffer.from(bytes).toString('base64')
+  const avatar = data('image/jpeg', readFileSync('static/icon.jpg'))
+  const mark = data('image/svg+xml', icon(6))
   const box = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } })
   const image = (src, width, height, style) => ({ type: 'img', props: { src, width, height, style } })
-  const frame = (width, height, flip) => {
-    const rotation = flip ? `rotate(180 ${width / 2} ${height / 2})` : ''
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-      <defs><linearGradient id="band" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop stop-color="#0cad8e"/><stop offset=".5" stop-color="#188edc"/><stop offset="1" stop-color="#5681ff"/>
-      </linearGradient>
-      <linearGradient id="fade"><stop offset=".75" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
-      <linearGradient id="vertical" x1="0" y1="0" x2="0" y2="1" href="#fade"/>
-      <mask id="ends"><rect width="${width}" height="78" fill="url(#fade)"/>
-        <rect width="78" height="${height}" fill="url(#vertical)"/></mask></defs>
-      <path transform="${rotation}" d="M0 0H${width}V38H78A40 40 0 0 0 38 78V${height}H0Z" fill="url(#band)" mask="url(#ends)"/>
-    </svg>`
-    const src = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')
-    return image(src, width, height, { position: 'absolute', ...(flip ? { bottom: 0, right: 0 } : { left: 0, top: 0 }) })
-  }
   for (const page of pages) {
     const tree = box({
-      width: '100%', height: '100%', boxSizing: 'border-box', padding: '86px 96px 72px', backgroundColor: '#111111', color: '#f2f2f2',
-      fontFamily: 'Noto Sans JP', flexDirection: 'column', justifyContent: 'space-between',
+      width: '100%', height: '100%', boxSizing: 'border-box', padding: '72px 88px 64px', backgroundColor: '#ffffff', color: '#18181b',
+      fontFamily: 'IBM Plex Sans', flexDirection: 'column', justifyContent: 'space-between', border: '2px solid #e4e4e7',
     }, [
-      frame(760, 420, false), frame(400, 220, true),
-      box({ flexDirection: 'column', gap: 20 }, [
-        box({ fontSize: 38, color: '#86e6b9', fontWeight: 700 }, page.name),
-        box({ display: 'block', fontSize: page.title.length > 28 ? 60 : 70, fontWeight: 700, lineHeight: 1.2 }, page.title),
+      box({ alignItems: 'center', gap: 20, fontSize: 36, fontWeight: 600 }, [
+        image(mark, 56, 56), 'Sample',
+        ...(page.slug === 'site' ? [] : [box({ color: '#a1a1aa', fontWeight: 400 }, '/'), box({ color: '#71717a', fontWeight: 400 }, page.name)]),
       ]),
-      box({ justifyContent: 'space-between', alignItems: 'center', width: '100%' }, [
-        box({ alignItems: 'center', gap: 24 }, [
-          image(avatar, 88, 88, { borderRadius: 44 }),
-          box({ fontSize: 38, fontWeight: 700 }, 'conao3'),
+      box({ flexDirection: 'column', gap: 24 }, [
+        box({ display: 'block', fontSize: page.title.length > 28 ? 64 : 72, fontWeight: 600, lineHeight: 1.15, letterSpacing: -1.5 }, page.title),
+        ...(page.slug === 'site'
+          ? [box({ gap: 16, fontSize: 28, color: '#71717a' },
+              pages.slice(1).map(demo => box({ padding: '6px 14px', border: '2px solid #e4e4e7', borderRadius: 8, color: '#3f3f46' }, demo.name)))]
+          : []),
+      ]),
+      box({ justifyContent: 'space-between', alignItems: 'center', width: '100%', paddingTop: 32, borderTop: '2px solid #e4e4e7' }, [
+        box({ alignItems: 'center', gap: 20 }, [
+          image(avatar, 64, 64, { borderRadius: 32 }),
+          box({ fontSize: 32, fontWeight: 600 }, 'conao3'),
         ]),
-        box({ fontSize: 34, color: '#afafaf' }, 'sample.conao3.com'),
+        box({ fontSize: 30, color: '#71717a' }, 'sample.conao3.com'),
       ]),
     ])
     const svg = await satori(tree, { width: 1200, height: 630, fonts })

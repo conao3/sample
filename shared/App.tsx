@@ -1,48 +1,57 @@
-import '@fontsource-variable/inter'
-import '@fontsource/ibm-plex-mono/latin-400.css'
-import '@fontsource/ibm-plex-mono/latin-500.css'
 import './common.css'
-import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react'
-import metadata from './about.json'
+import { Github } from 'lucide-react'
+import about from './about.json'
+import catalog from './catalog.json'
 import Demo from './Demo'
+import { Mark } from './Page'
 
-const about: typeof metadata & { repo?: string, version?: string, theme?: string } = metadata
-const github = 'https://github.com/conao3/'
-const source = github + 'sample' + (about.repo ? '/tree/master/demos/' + about.name.toLowerCase() : '')
+const slug = (name: string) => name.toLowerCase()
+const links = [
+  ['Blog', 'https://s.conao3.com/'],
+  ['Portfolio', 'https://s.conao3.com/en/portfolio/'],
+  ['Contributions', 'https://s.conao3.com/en/contributions/'],
+  ['Sites', 'https://s.conao3.com/sites/'],
+  ['GitHub', 'https://github.com/conao3/'],
+  ['X', 'https://x.com/conao_3'],
+]
+const more = <nav className="links" aria-label="More from conao3">
+  {links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+</nav>
 
 export default function App() {
-  return <>
-    <header className="mast">
-      <div className="wrap">
-        <a className="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" />Sample</a>
-        <a href="https://s.conao3.com/" className="credit">by conao3</a>
-        <a className="source" href={source}><Github size={17} /> Source <ArrowUpRight size={15} /></a>
-      </div>
+  return <div className="bench">
+    <header className="top">
+      <a className="brand" href="/"><Mark size={24} />Sample</a>
+      <span className="tagline">Lean 4 libraries you can run in your browser</span>
+      <a className="source" href={'https://github.com/conao3/sample/tree/master/demos/' + slug(about.name)}>
+        <Github size={16} aria-hidden />Source
+      </a>
+      <a className="profile" href="https://s.conao3.com/">
+        <img src="/icon.jpg" alt="" width="22" height="22" /><span>conao3</span>
+      </a>
     </header>
-    <main className="wrap" data-theme={about.theme}>
-      {about.repo && <div className="intro">
-        <a className="back" href="/"><ArrowLeft size={16} /> All examples</a>
-        <a className="project" href={github + about.repo + '/tree/v' + about.version}>
-          {about.name} <span>v{about.version}</span><ArrowUpRight size={15} />
-        </a>
-        <h1>{about.title}</h1>
-        <p>{about.description}</p>
-      </div>}
-      <Demo />
-      {about.repo && <p className="local">Runs locally in your browser with {about.name} / {about.name === 'leancents' ? 'Lean → TypeScript' : 'Lean → C → WebAssembly'} via <a href={github + 'lean-leanfran'}>leanfran</a></p>}
-    </main>
-    <footer>
-      <div className="wrap">
-        <a className="profile" href="https://s.conao3.com/"><img src="/icon.jpg" alt="" width="32" height="32" />conao3</a>
-        <nav aria-label="More from conao3">
-          <a href="https://s.conao3.com/">Blog</a>
-          <a href="https://s.conao3.com/en/portfolio/">Portfolio</a>
-          <a href="https://s.conao3.com/en/contributions/">Contributions</a>
-          <a href="https://s.conao3.com/sites/">Sites</a>
-          <a href={github}>GitHub</a>
-          <a href="https://x.com/conao_3">X</a>
-        </nav>
+    <nav className="rail" aria-label="Examples">
+      <div className="rail-head"><span>Examples</span><span>{catalog.length}</span></div>
+      <ul>
+        {catalog.map(entry => <li key={entry.name}>
+          <a href={'/' + slug(entry.name) + '/'} aria-current={entry.name === about.name ? 'page' : undefined}>
+            <span className="rail-name"><b>{entry.name}</b><span>v{entry.version}</span></span>
+            <span className="rail-title">{entry.title}</span>
+          </a>
+        </li>)}
+      </ul>
+      <div className="rail-foot">
+        <p>Each example calls the proved Lean code itself, compiled to TypeScript or WebAssembly. It runs locally in your browser.</p>
+        {more}
       </div>
-    </footer>
-  </>
+    </nav>
+    <nav className="switch" aria-label="Examples">
+      {catalog.map(entry => <a key={entry.name} href={'/' + slug(entry.name) + '/'}
+        aria-current={entry.name === about.name ? 'page' : undefined}>{entry.name}</a>)}
+    </nav>
+    <main className="main">
+      <Demo />
+      <footer className="foot">{more}</footer>
+    </main>
+  </div>
 }

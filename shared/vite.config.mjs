@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import about from './about.json' with { type: 'json' }
 
 export default defineConfig({
-  base: about.repo ? '/' + about.name.toLowerCase() + '/' : '/',
+  base: '/' + about.name.toLowerCase() + '/',
   plugins: [react(), tailwindcss()],
   worker: { format: 'es' },
 })

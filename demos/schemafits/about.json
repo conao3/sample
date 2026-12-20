@@ -1,1 +1,1 @@
-{"name":"SchemaFits","title":"Compare two JSON schemas","description":"Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.","version":"0.1.1","repo":"lean-schemafits","theme":"sky"}
+{"name":"SchemaFits","title":"Compare two JSON schemas","description":"Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.","version":"0.1.1","repo":"lean-schemafits","runtime":"Lean → C → WebAssembly"}

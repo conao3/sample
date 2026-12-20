@@ -1,6 +1,6 @@
 # Sample
 
-[Try the examples](https://sample.conao3.com/) with your own inputs. All calculations run in the browser.
+[Try the examples](https://sample.conao3.com/) with your own inputs. Each page calls the proved Lean code itself, compiled to TypeScript or WebAssembly, and runs in the browser. The site root opens the first example.
 
 | Example | Library | Browser runtime |
 | --- | --- | --- |
@@ -22,10 +22,12 @@ An optional page name builds just that page, for example `node scripts/build.mjs
 
 ## Add an example
 
-Each directory under `demos/` owns its dependency versions, npm lockfile, Nix dependency hash and optional Lake project. Nix builds each in its own sandbox. The gallery gets only the public descriptions. The common page files in `shared/` are copied into each build and compiled against that page's dependencies. There is no root npm workspace.
+Each directory under `demos/` owns its dependency versions, npm lockfile, Nix dependency hash and optional Lake project. Nix builds each in its own sandbox. Every build also receives `catalog.json`, the public descriptions of all examples, for the sidebar. The common page files in `shared/` are copied into each build and compiled against that page's dependencies. There is no root npm workspace.
 
-1. Create a lowercase directory under `demos/`. Copy an existing page's package files and `about.json`. Match its name to the directory ignoring case. Set the library repository, version, theme and page description.
-2. Export a React component from `Demo.tsx` as the default export. Import its local stylesheet there. Add tests in `*.test.mjs` and static files in `public/` as needed. Keep browser-only code out of the initial render.
+The first example in alphabetical order also renders the site root. Its build writes a second `index.html` that loads the same assets and carries the site description from [site/about.json](site/about.json). The IBM Plex fonts in `static/fonts/` are served to every page.
+
+1. Create a lowercase directory under `demos/`. Copy an existing page's package files and `about.json`. Match its name to the directory ignoring case. Set the library repository, release version, runtime (`Lean → TypeScript` or `Lean → C → WebAssembly`) and page description.
+2. Export a React component from `Demo.tsx` as the default export. Start it with `PageHead` from `Page.tsx` and show the Lean statement it relies on. Import its local stylesheet there. Add tests in `*.test.mjs` and static files in `public/` as needed. Keep browser-only code out of the initial render.
 3. Run `npm install --package-lock-only` in that directory, then `nix develop --command prefetch-npm-deps package-lock.json > deps.hash` from the same directory. The lockfile includes the package name.
 4. Follow the setup comments in [scripts/metadata.mjs](scripts/metadata.mjs) and run `node scripts/metadata.mjs` from the root. Stage new files so Nix can see them. Run `nix build`.
 

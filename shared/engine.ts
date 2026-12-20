@@ -9,7 +9,7 @@ export function runLean(input: string): Promise<string> {
     active?.(new Error('Superseded'))
     clearTimeout(timer)
     if (input.includes('\0') || input.length > 65536) {
-      reject(new Error('Invalid input length or NUL character'))
+      reject(new RangeError('Input exceeds 65,536 characters or contains a NUL character.'))
       return
     }
     const current = worker ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
@@ -30,6 +30,6 @@ export function runLean(input: string): Promise<string> {
       resolve(data.output)
     }
     timer = window.setTimeout(fail, 15000)
-    current.postMessage({ input, id: request, url: new URL('engine/engine.mjs', document.baseURI).href })
+    current.postMessage({ input, id: request, url: new URL(import.meta.env.BASE_URL + 'engine/engine.mjs', location.origin).href })
   })
 }
