@@ -25,4 +25,4 @@ def main : IO Unit := do
     ("required", toJson ["quantity"])]).compress
   expect (order 10) (order 5) "incompatible" (some "{\"quantity\":6}")
   expect (order 5) (order 10) "compatible"
-  IO.println "6 SchemaFits bridge checks passed."
+  IO.println "6 leanpact bridge checks passed."

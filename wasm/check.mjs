@@ -15,7 +15,7 @@ const schemas = [
   '{"type":"object","required":["a"]}', '{"type":"object","additionalProperties":false}',
   '{"type":"string","pattern":"^ab"}', 'invalid',
 ]
-const cases = name === 'schemafits'
+const cases = name === 'leanpact'
   ? schemas.flatMap(a => schemas.map(b => JSON.stringify([a,b])))
   : ['0','1'].flatMap(flag => [
     '', '{', 'null', '[]', '{}', '{"name":"","age":17,"admin":"yes"}',

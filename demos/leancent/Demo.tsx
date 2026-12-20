@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button, Input, Label, Radio, RadioGroup, TextField } from 'react-aria-components'
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react'
-import { format } from 'leancents'
+import { format } from 'leancent'
 import { PageHead, Section } from './Page'
 import { calculate, initial, type Order } from './model'
 import './demo.css'
@@ -138,7 +138,7 @@ export default function Demo() {
     </div>
     <div className="prose">
       <h2>The $100 problem</h2>
-      <p>Split $100 three ways. Each share is $33.333..., and rounding every share to $33.33 pays out only $99.99: one cent disappears. leancents counts in cents and hands the remainder out one cent at a time from the first share.</p>
+      <p>Split $100 three ways. Each share is $33.333..., and rounding every share to $33.33 pays out only $99.99: one cent disappears. leancent counts in cents and hands the remainder out one cent at a time from the first share.</p>
     </div>
   </>
 }

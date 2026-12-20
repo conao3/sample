@@ -16,13 +16,13 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/leancents/assets/*
+/leancent/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 /leandantic/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/schemafits/assets/*
+/leanpact/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 /og/*

@@ -1,0 +1,1 @@
+{"name":"leanpact","title":"Compare two JSON schemas","description":"Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.","version":"0.2.0","repo":"lean-leanpact","runtime":"Lean → C → WebAssembly"}

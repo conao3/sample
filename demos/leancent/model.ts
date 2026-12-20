@@ -1,4 +1,4 @@
-import { allocate, jpy, split, total, usd, type CurrencyType } from 'leancents'
+import { allocate, jpy, split, total, usd, type CurrencyType } from 'leancent'
 
 export type Order = {
   currency: CurrencyType
@@ -41,7 +41,7 @@ export function calculate(order: Order) {
   const fn = weighted ? 'allocate' : 'split'
   const unit = currency.toLowerCase()
   const args = weighted ? '[' + weights.map(w => w + 'n').join(', ') + ']' : people + 'n'
-  const code = `import { ${fn}, format, ${unit} } from "leancents"
+  const code = `import { ${fn}, format, ${unit} } from "leancent"
 
 const shares = ${fn}(${unit}(${money.amount}n), ${args})
 console.log(shares?.map(format))`

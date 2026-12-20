@@ -42,9 +42,9 @@ find "$src/runtime" -maxdepth 1 -name '*.cpp' ! -name mimalloc.cpp -print0 |
       -Ilean4-4.35.0/src -I"$UV_INCLUDE" -c "$0" -o "obj/$(basename "$0").o"
   '
 
-if [[ $# == 0 ]]; then set -- leandantic schemafits; fi
+if [[ $# == 0 ]]; then set -- leandantic leanpact; fi
 for name in "$@"; do
-  [[ $name == leandantic || $name == schemafits ]]
+  [[ $name == leandantic || $name == leanpact ]]
   dest="$work/$name"
   demo="$root/demos/$name"
   (

@@ -1,5 +1,5 @@
 {
-  "name": "sample-leancents",
+  "name": "sample-leancent",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build && vite build --ssr entry-server.tsx --outDir dist-ssr && node render.mjs"
   },
   "dependencies": {
-    "leancents": "https://github.com/conao3/lean-leancents/releases/download/v0.1.0/leancents-0.1.0.tgz",
+    "leancent": "https://github.com/conao3/lean-leancent/releases/download/v0.2.0/leancent-0.2.0.tgz",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-aria-components": "^1.14.0",
