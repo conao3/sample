@@ -17,7 +17,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: cachix/install-nix-action@v32.1.0
+      - uses: cachix/install-nix-action@v32.1.1
       - run: nix develop --command node scripts/metadata.mjs --check
       - run: nix build -L
       - name: Publish static files to the Workers Builds branch

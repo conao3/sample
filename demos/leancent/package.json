@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "leancent": "https://github.com/conao3/lean-leancent/releases/download/v0.2.0/leancent-0.2.0.tgz",
-    "lucide-react": "^0.575.0",
-    "react": "^19.2.0",
-    "react-aria-components": "^1.14.0",
-    "react-dom": "^19.2.0"
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4",
@@ -20,7 +20,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6",
     "tailwindcss": "^4",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8"
   }
 }

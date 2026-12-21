@@ -6,13 +6,13 @@
   "license": "Apache-2.0",
   "scripts": {"build":"tsc --noEmit && vite build && vite build --ssr entry-server.tsx --outDir dist-ssr && node render.mjs"},
   "dependencies": {
-    "react": "^19.2.0",
-    "react-dom":"^19.2.0",
-    "react-aria-components":"^1.14.0",
-    "lucide-react":"^0.575.0"
+    "react": "^19.3.1",
+    "react-dom":"^19.3.1",
+    "react-aria-components":"^1.23.0",
+    "lucide-react":"^1.94.0"
   },
   "devDependencies": {
-    "typescript":"^5.9.3",
+    "typescript":"^7.1.2",
     "@types/react":"^19",
     "@types/react-dom":"^19",
     "vite":"^8",

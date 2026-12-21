@@ -1,5 +1,5 @@
 import './common.css'
-import { Github } from 'lucide-react'
+import { CodeXml } from 'lucide-react'
 import about from './about.json'
 import catalog from './catalog.json'
 import Demo from './Demo'
@@ -24,7 +24,7 @@ export default function App() {
       <a className="brand" href="/"><Mark size={24} />Sample</a>
       <span className="tagline">Lean 4 libraries you can run in your browser</span>
       <a className="source" href={'https://github.com/conao3/sample/tree/master/demos/' + slug(about.name)}>
-        <Github size={16} aria-hidden />Source
+        <CodeXml size={16} aria-hidden />Source
       </a>
       <a className="profile" href="https://s.conao3.com/">
         <img src="/icon.jpg" alt="" width="22" height="22" /><span>conao3</span>
