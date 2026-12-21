@@ -1,1 +1,1 @@
-{"name":"leancent","title":"Split money without losing a cent","description":"Divide an amount evenly or by weight. See how leancent handles every last cent in USD and JPY.","version":"0.2.0","repo":"lean-leancent","runtime":"Lean → TypeScript"}
+{"name":"leancent","title":"Split money without losing a cent","description":"Divide an amount evenly or by weight. See how leancent handles every last cent in USD and JPY.","version":"0.2.1","repo":"lean-leancent","runtime":"Lean → TypeScript"}
