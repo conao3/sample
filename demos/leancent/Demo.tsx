@@ -43,7 +43,7 @@ export default function Demo() {
       ? result.shares.at(-1)!.amount
       : amount * result.weights[index]! / result.weights.reduce((a, b) => a + b, 0n)
     if (share === base) return null
-    return share > base ? 'gets the extra ' + unit : 'takes 1 ' + unit + ' less'
+    return share > base ? 'gets the extra ' + unit : 'gets 1 ' + unit + ' less'
   }
 
   return <>
@@ -102,9 +102,9 @@ export default function Demo() {
       <div className="cents-out">
         <div className="cents-out-head">
           <h2>Shares</h2>
-          {balanced && <span className="state ok" role="status"><Check size={16} aria-hidden />Exact sum</span>}
+          {balanced && <span className="state ok" aria-live="polite" aria-atomic="true"><Check size={16} aria-hidden />Exact sum</span>}
         </div>
-        {result.error ? <p className="cents-error" role="status">{result.error}</p> : result.sum && <>
+        {result.error ? <p className="cents-error" aria-live="polite" aria-atomic="true">{result.error}</p> : result.sum && <>
           <table className="receipt">
             <tbody>
               {result.shares.map((share, index) => <tr key={index}>
@@ -122,7 +122,7 @@ export default function Demo() {
             </tfoot>
           </table>
           <p className="cents-note">{equal
-            ? `Extra ${unit === 'cent' ? 'cents' : 'yen'} go to the first people in order. Each share differs from the others by at most one ${unit}.`
+            ? `The first shares absorb the remainder in order. Each share differs from the others by at most one ${unit}.`
             : `Each share is less than one ${unit} away from its exact proportion of the weights.`}</p>
         </>}
       </div>

@@ -41,7 +41,7 @@ export default function App() {
         </li>)}
       </ul>
       <div className="rail-foot">
-        <p>Each example calls the proved Lean code itself, compiled to TypeScript or WebAssembly. It runs locally in your browser.</p>
+        <p>Each example runs verified Lean code compiled to TypeScript or WebAssembly.</p>
         {more}
       </div>
     </nav>

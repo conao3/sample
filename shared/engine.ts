@@ -3,15 +3,19 @@ let active: ((error: Error) => void) | undefined
 let timer: number
 let id = 0
 
+export class InputError extends Error {}
+
+export function checkInput(input: string) {
+  if (input.includes('\0')) throw new InputError('Input contains a NUL character.')
+  if (input.length > 65536) throw new InputError('Input is too long.')
+}
+
 // Each editor only needs the latest result. Keep the loaded runtime between edits.
 export function runLean(input: string): Promise<string> {
   return new Promise((resolve, reject) => {
     active?.(new Error('Superseded'))
     clearTimeout(timer)
-    if (input.includes('\0') || input.length > 65536) {
-      reject(new RangeError('Input exceeds 65,536 characters or contains a NUL character.'))
-      return
-    }
+    checkInput(input)
     const current = worker ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
     const request = ++id
     active = reject

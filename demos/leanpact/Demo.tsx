@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowLeftRight, Check, ChevronDown, CircleCheck, CircleX, Info, LoaderCircle, RotateCcw } from 'lucide-react'
 import { Button, ListBox, ListBoxItem, Popover, Select, SelectValue } from 'react-aria-components'
-import { runLean } from './engine'
+import { checkInput, InputError, runLean } from './engine'
 import { PageHead, Section } from './Page'
 import { extractRawJsonField } from './rawJson'
 import './demo.css'
@@ -65,9 +65,7 @@ type Result = 'compatible' | 'incompatible' | 'unknown' | 'error'
 type Diagnostic = {
   keyword?: string
   schemaPointer: string | null
-  instancePointer: string | null
   reason: string
-  precise?: boolean
   actual?: unknown
   expected?: unknown
 }
@@ -106,18 +104,21 @@ const changes: Record<string, string> = {
   different: 'Different', unknown: 'Unknown', error: 'Not compared',
 }
 const sentence = (text: string) => {
-  const s = text.replace(/\binstance\b/g, 'value')
+  const s = text.replace(/\binstance(s?)\b/g, 'value$1')
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 const icons = { ok: CircleCheck, warn: Info, err: CircleX }
 
 function explainDiagnostic(d: Diagnostic) {
-  const hasBoth = 'actual' in d && 'expected' in d
-  if (hasBoth && d.keyword === 'maximum') return `${JSON.stringify(d.actual)} is above the maximum ${JSON.stringify(d.expected)}.`
-  if (hasBoth && d.keyword === 'exclusiveMaximum') return `${JSON.stringify(d.actual)} must be below ${JSON.stringify(d.expected)}.`
-  if (hasBoth && d.keyword === 'minimum') return `${JSON.stringify(d.actual)} is below the minimum ${JSON.stringify(d.expected)}.`
-  if (hasBoth && d.keyword === 'exclusiveMinimum') return `${JSON.stringify(d.actual)} must be above ${JSON.stringify(d.expected)}.`
-  if (hasBoth) return `${sentence(d.reason)} (got ${JSON.stringify(d.actual)}, expected ${JSON.stringify(d.expected)}).`
+  const { actual, expected, keyword } = d
+  // Avoid quoting rounded bounds for integers outside JavaScript's safe range.
+  const accurate = (n: unknown) => typeof n === 'number' && (!Number.isInteger(n) || Number.isSafeInteger(n))
+  if (accurate(actual) && accurate(expected)) {
+    if (keyword === 'maximum') return `${actual} is above the maximum ${expected}.`
+    if (keyword === 'exclusiveMaximum') return `${actual} must be below ${expected}.`
+    if (keyword === 'minimum') return `${actual} is below the minimum ${expected}.`
+    if (keyword === 'exclusiveMinimum') return `${actual} must be above ${expected}.`
+  }
   return `${sentence(d.reason)}.`
 }
 
@@ -215,15 +216,18 @@ export default function Demo() {
     setPending(true)
     const timer = window.setTimeout(async () => {
       try {
+        // JSON encoding would escape literal NULs before the worker checks the request.
+        checkInput(oldText)
+        checkInput(newText)
         const raw = await runLean(JSON.stringify([oldText, newText]))
         const parsed = JSON.parse(raw) as Report
         const reverseCounterexampleText = extractRawJsonField(raw, ['reverse', 'counterexample'])
         if (active) { setReport({ ...parsed, reverseCounterexampleText }); setInputError(false); setPending(false) }
       } catch (error) {
         if (active) {
-          const isInput = error instanceof RangeError
+          const isInput = error instanceof InputError
           setInputError(isInput)
-          setReport({ message: isInput ? 'Input is too long or contains a NUL character.' : 'Could not run the comparison. Check your connection and retry.' })
+          setReport({ message: isInput ? error.message : 'Could not run the comparison. Check your connection and retry.' })
           setPending(false)
         }
       }

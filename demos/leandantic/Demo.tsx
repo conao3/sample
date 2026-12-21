@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button, Label, Switch, TextArea, TextField } from 'react-aria-components'
 import { ArrowRight, CircleCheck, CircleX, LoaderCircle, RotateCcw } from 'lucide-react'
-import { runLean } from './engine'
+import { InputError, runLean } from './engine'
 import { PageHead, Section } from './Page'
 import source from './DemoBridge.lean?raw'
 import './demo.css'
@@ -29,7 +29,7 @@ function Outcome({ result, input }: { result: Result, input: string }) {
   if ('errors' in result) {
     const general = result.errors.filter(issue => !fields.includes(issue.loc[0] as Field))
     return <>
-      <h2 className="dantic-status" data-tone="err" role="status">
+      <h2 className="dantic-status" data-tone="err" aria-live="polite" aria-atomic="true">
         <CircleX size={22} aria-hidden />
         {result.errors.length} validation {result.errors.length === 1 ? 'error' : 'errors'}
       </h2>
@@ -58,7 +58,7 @@ function Outcome({ result, input }: { result: Result, input: string }) {
   }
 
   return <>
-    <h2 className="dantic-status" data-tone="ok" role="status"><CircleCheck size={22} aria-hidden />Accepted</h2>
+    <h2 className="dantic-status" data-tone="ok" aria-live="polite" aria-atomic="true"><CircleCheck size={22} aria-hidden />Accepted</h2>
     <table className="dantic-table">
       <tbody>
         {fields.map(field => {
@@ -90,7 +90,7 @@ export default function Demo() {
   const [strict, setStrict] = useState(false)
   const [attempt, retry] = useState(0)
   const request = (strict ? '1' : '0') + input
-  const [response, setResponse] = useState<{ request: string, result?: Result, inputError?: boolean }>()
+  const [response, setResponse] = useState<{ request: string, result?: Result, inputError?: string }>()
 
   useEffect(() => {
     let cancelled = false
@@ -99,7 +99,7 @@ export default function Demo() {
         const result: Result = JSON.parse(await runLean(request))
         if (!cancelled) setResponse({ request, result })
       } catch (error) {
-        if (!cancelled) setResponse({ request, inputError: error instanceof RangeError })
+        if (!cancelled) setResponse({ request, inputError: error instanceof InputError ? error.message : undefined })
       }
     }, 180)
     return () => { cancelled = true; clearTimeout(timer) }
@@ -132,13 +132,11 @@ export default function Demo() {
       </div>
       <div className="dantic-out">
         {response?.request !== request
-          ? <h2 className="dantic-status" data-tone="run" role="status"><LoaderCircle size={22} className="spin" aria-hidden />Validating</h2>
+          ? <h2 className="dantic-status" data-tone="run" aria-live="polite" aria-atomic="true"><LoaderCircle size={22} className="spin" aria-hidden />Validating</h2>
           : response.result ? <Outcome result={response.result} input={input} />
           : <>
-              <h2 className="dantic-status" data-tone="err" role="status"><CircleX size={22} aria-hidden />Could not validate</h2>
-              <p className="dantic-hint">{response.inputError
-                ? 'Input is too long or contains a NUL character.'
-                : 'The validator did not run. Check your connection and retry.'}</p>
+              <h2 className="dantic-status" data-tone="err" aria-live="polite" aria-atomic="true"><CircleX size={22} aria-hidden />Could not validate</h2>
+              <p className="dantic-hint">{response.inputError ?? 'The validator did not run. Check your connection and retry.'}</p>
               {!response.inputError && <Button className="btn sm dantic-retry" onPress={() => { setResponse(undefined); retry(n => n + 1) }}>Retry</Button>}
             </>}
       </div>

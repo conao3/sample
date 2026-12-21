@@ -45,7 +45,7 @@
 .fits-option[data-selected] { font-weight: 600; }
 
 .fits-editor {
-  --line-h: 22px; --pad-y: 8px; --pad-b: 24px;
+  --line-h: 22px; --pad-y: 8px; --scrollbar-space: 16px;
   position: relative; display: flex;
   background: var(--sub); border: 1px solid var(--line); border-radius: var(--radius-ui);
   font: .875rem/var(--line-h) var(--mono); color: var(--ink);
@@ -57,12 +57,12 @@
   background: var(--hover); pointer-events: none;
 }
 .fits-band[data-tone=err] { background: var(--err-bg); box-shadow: inset 2px 0 0 var(--err); }
-.fits-gutter { position: relative; flex: 0 0 40px; padding: var(--pad-y) 12px var(--pad-b) 0; text-align: right; color: var(--faint); user-select: none; }
+.fits-gutter { position: relative; flex: 0 0 40px; padding: var(--pad-y) 12px var(--pad-y) 0; text-align: right; color: var(--faint); user-select: none; }
 .fits-gutter span { display: block; font-size: .75rem; }
 .fits-editor textarea {
   position: relative; flex: 1; min-width: 0;
-  height: calc(var(--lines) * var(--line-h) + var(--pad-y) + var(--pad-b));
-  padding: var(--pad-y) 12px var(--pad-b) 0;
+  height: calc(var(--lines) * var(--line-h) + 2 * var(--pad-y) + var(--scrollbar-space));
+  padding: var(--pad-y) 12px var(--pad-y) 0;
   font: inherit; color: inherit; background: transparent; border: 0; resize: none;
   white-space: pre; overflow-x: auto; overflow-y: hidden;
 }
