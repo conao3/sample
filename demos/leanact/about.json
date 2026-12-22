@@ -1,0 +1,1 @@
+{"name":"leanact","title":"Add tasks without double submits","description":"Add, search and filter tasks in a React app written in Lean. See how leanact handles repeated submits, late replies and text typed mid-request.","version":"0.1.0","repo":"lean-leanact","runtime":"Lean → TypeScript"}

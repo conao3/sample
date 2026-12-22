@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/conao3/lean-leanact",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "c5784b483d9dfde2cdd382c43661f466253ca55d",
+   "name": "leanact",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "c5784b483d9dfde2cdd382c43661f466253ca55d",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "leanact_demo",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
