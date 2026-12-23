@@ -1,0 +1,213 @@
+.quill-io {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ui);
+}
+.quill-in {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--sub);
+  border-right: 1px solid var(--line);
+  border-radius: var(--radius-ui) 0 0 var(--radius-ui);
+}
+.quill-out {
+  min-width: 0;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.quill-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.quill-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quill-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .875rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.quill-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
+}
+.quill-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.quill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.quill-head h2 {
+  font-weight: 600;
+  color: var(--ink);
+}
+.quill-head .state {
+  font-size: .875rem;
+}
+.quill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-kbd);
+  font-size: .8125rem;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--sub);
+  color: var(--body);
+}
+.quill-badge.ok {
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.quill-badge.err {
+  border-color: color-mix(in srgb, var(--err) 30%, transparent);
+  background: var(--err-bg);
+  color: var(--err);
+}
+.quill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.quill-sub h3 {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.quill-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+.quill-table th,
+.quill-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.quill-table th {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: .75rem;
+}
+.quill-table td {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.quill-empty {
+  font-size: .875rem;
+  color: var(--muted);
+}
+.quill-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-kbd);
+  font: 500 .75rem var(--mono);
+  background: var(--hover);
+  color: var(--body);
+}
+.quill-tag.null {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.quill-ident {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ui);
+  background: var(--sub);
+}
+.quill-ident-io {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 10px;
+}
+.quill-ident-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quill-proofs {
+  margin-top: 28px;
+}
+.quill-proofs ul {
+  columns: 2;
+  column-gap: 24px;
+}
+.quill-proofs li {
+  break-inside: avoid;
+  padding-bottom: 20px;
+}
+.quill-proofs li p {
+  margin-bottom: 6px;
+  font-size: .875rem;
+}
+.quill-invariance {
+  padding: 10px 12px;
+  border-radius: var(--radius-ui);
+  background: var(--ok-bg);
+  border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+  font-size: .875rem;
+  color: var(--ink);
+}
+.quill-invariance code {
+  font-size: .8125rem;
+}
+
+@media (max-width: 1100px) {
+  .quill-io {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quill-in {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius-ui) var(--radius-ui) 0 0;
+  }
+  .quill-grid,
+  .quill-ident-io {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quill-proofs ul {
+    columns: 1;
+  }
+}
+@media (max-width: 600px) {
+  .quill-in,
+  .quill-out,
+  .quill-ident {
+    padding: 16px;
+  }
+}

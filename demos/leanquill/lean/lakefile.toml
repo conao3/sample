@@ -1,0 +1,11 @@
+name = "leanquill_demo"
+license = "Apache-2.0"
+defaultTargets = ["QuillDemo"]
+
+[[require]]
+name = "leanquill"
+git = "https://github.com/conao3/lean-leanquill"
+rev = "v0.1.0"
+
+[[lean_lib]]
+name = "QuillDemo"

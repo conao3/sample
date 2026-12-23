@@ -10,6 +10,7 @@
 - [leancent](https://sample.conao3.com/leancent/): Divide an amount evenly or by weight. See how leancent handles every last cent in USD and JPY.
 - [leandantic](https://sample.conao3.com/leandantic/): Try an input against a Lean model. Compare strict and flexible validation and see exactly which fields fail.
 - [leanpact](https://sample.conao3.com/leanpact/): Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.
+- [leanquill](https://sample.conao3.com/leanquill/): Build parameterized SQLite queries in Lean, inspect ?1..?N bindings, LEFT JOIN nullability, SQL injection invariance and live round-trip parser checks.
 
 ## Resources
 
