@@ -38,7 +38,7 @@ The first example in alphabetical order also renders the site root. Its build wr
 The task list lives in `demos/leanact/lean/`, and the page build uses the committed `demos/leanact/todo-api.ts`. After changing the Lean sources, run this in `demos/leanact/lean/`.
 
 ```sh
-nix shell github:conao3/lean-leanfran/v0.27.0 nixpkgs#lean4 -c sh -c 'lake build --wfail && leanfran generate'
+nix shell github:conao3/lean-leanfran/v0.28.1 nixpkgs#lean4 -c sh -c 'lake build --wfail && leanfran generate'
 ```
 
 ## Regenerate the leanquill module
