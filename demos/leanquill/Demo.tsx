@@ -4,20 +4,25 @@ import { Check, RotateCcw, ShieldCheck, X } from 'lucide-react'
 import { PageHead, Section } from './Page'
 import {
   checkIdentifier,
+  compileAggregate,
+  compileCreateIndex,
   compileCreateTable,
   compileDelete,
   compileInList,
   compileSelect,
   compileUpdate,
   compileUpsert,
+  planMigrationDemo,
   type CompileReport,
 } from './quill-api'
 import './demo.css'
 
-type Mode = 'select' | 'upsert' | 'mutate' | 'ddl'
+type Mode = 'select' | 'aggregate' | 'upsert' | 'mutate' | 'ddl' | 'migrations'
+type DdlTarget = 'items' | 'notes' | 'index'
 
 interface State {
   mode: Mode
+  usePostgres: boolean
   nameFilter: string
   minQty: string
   useLeftJoin: boolean
@@ -33,13 +38,17 @@ interface State {
   quantity: string
   updateQty: string
   mutateKind: 'update' | 'delete'
-  ddlNotes: boolean
+  aggMinTotal: string
+  migrationScenario: number
+  ddlTarget: DdlTarget
+  ddlIndexUnique: boolean
   ddlIfNotExists: boolean
   identInput: string
 }
 
 const initial: State = {
   mode: 'select',
+  usePostgres: false,
   nameFilter: 'Matcha',
   minQty: '1',
   useLeftJoin: true,
@@ -55,7 +64,10 @@ const initial: State = {
   quantity: '12',
   updateQty: '20',
   mutateKind: 'update',
-  ddlNotes: false,
+  aggMinTotal: '10',
+  migrationScenario: 0,
+  ddlTarget: 'items',
+  ddlIndexUnique: true,
   ddlIfNotExists: true,
   identInput: 'items "quoted"; --',
 }
@@ -109,49 +121,84 @@ const presets: { label: string, patch: Partial<State> }[] = [
     patch: { mode: 'select', useInList: true, skusText: '' },
   },
   {
+    label: 'GROUP BY',
+    patch: { mode: 'aggregate', aggMinTotal: '10' },
+  },
+  {
     label: 'UPSERT',
     patch: { mode: 'upsert', sku: 'TEA-01', itemName: 'Sencha', quantity: '20', updateQty: '20' },
   },
   {
+    label: 'Migrations',
+    patch: { mode: 'migrations', migrationScenario: 1 },
+  },
+  {
     label: 'STRICT DDL',
-    patch: { mode: 'ddl', ddlNotes: false, ddlIfNotExists: true },
+    patch: { mode: 'ddl', ddlTarget: 'items', ddlIfNotExists: true },
+  },
+  {
+    label: 'NOTES FK',
+    patch: { mode: 'ddl', ddlTarget: 'notes', ddlIfNotExists: true },
+  },
+  {
+    label: 'UNIQUE INDEX',
+    patch: { mode: 'ddl', ddlTarget: 'index', ddlIndexUnique: true, ddlIfNotExists: true },
   },
 ]
 
 const theorems = [
   {
-    claim: 'An independent lexer recovers every SQL piece from rendered SQL text.',
-    code: `theorem lexPieces_renderPieces (ps : List SqlPiece)
+    claim: 'An independent lexer recovers every SQL piece from rendered SQL text in either dialect.',
+    code: `theorem lexPiecesWith_renderPiecesWith (d : Dialect) (ps : List SqlPiece)
     (hv : validPieces ps = true) :
-    lexPieces (renderPieces ps) = some ps`,
+    lexPiecesWith d (renderPiecesWith d ps) = some ps`,
   },
   {
-    claim: 'An independent parser requiring qualified "alias"."col" references inverts emitStmt.',
-    code: `theorem parseStmt_emitStmt (stmt : RawStmt)
+    claim: 'An independent parser inverts emitStmtFor in every dialect, normalizing DDL column types.',
+    code: `theorem parseStmtFor_emitStmtFor (d : Dialect) (stmt : RawStmt)
     (hv : validRawStmt stmt = true) :
-    parseStmt (emitStmt stmt) = some stmt.sqliteDdlNorm`,
+    parseStmtFor d (emitStmtFor d stmt) = some (stmt.ddlNormFor d)`,
   },
   {
-    claim: 'Replacing bound parameter values never alters the emitted SQL string.',
-    code: `theorem compileRaw_erase_sql (stmt : RawStmt) :
-    (compileRaw (eraseRawStmt stmt)).map (·.sql) =
-      (compileRaw stmt).map (·.sql)`,
+    claim: 'Replacing bound parameter values never alters the emitted SQL string in either dialect.',
+    code: `theorem compileRawFor_erase_sql (d : Dialect) (stmt : RawStmt) :
+    (compileRawFor d (eraseRawStmt stmt)).map (fun c => c.sql) =
+      (compileRawFor d stmt).map (fun c => c.sql)`,
   },
   {
-    claim: 'Placeholders are numbered contiguously ?1, ?2, ..., ?N with no gaps.',
+    claim: 'Placeholders are numbered contiguously 1, 2, ..., N with no gaps.',
     code: `theorem assignSlots_slots_numbered (toks : List SqlToken) :
     pieceSlots (assignSlots toks).1 =
       List.range' 1 (assignSlots toks).2.length`,
   },
   {
-    claim: 'Double-quoted SQL identifier escaping round-trips for every string.',
-    code: `theorem unquoteIdent_quoteIdent (s : String) :
-    unquoteIdent (quoteIdent s).toList = some (s, [])`,
+    claim: 'A planned table rebuild preserves every copied column value and satisfies the target schema.',
+    code: `theorem planTableMigration_rebuild_preserves_data
+    (name : String) (s t : Schema)
+    (hs : validSchema s = true) (ht : validSchema t = true)
+    (tableName tempName : String) (cols : Schema) (copyCols lostCols : List String)
+    (hplan : .rebuildTable tableName tempName cols copyCols lostCols ∈
+      planTableMigration name (some s) (some t)) :
+    tableName = name ∧ tempName ≠ tableName ∧ cols = t ∧
+      lostCols = lostColumns s copyCols ∧
+      ∀ row, conforms s row = true →
+        conforms t (rebuildRow s t copyCols row) = true ∧
+        ∀ c ∈ s, c.name ∉ lostCols →
+          Schema.cell t (rebuildRow s t copyCols row) c.name =
+            Schema.cell s row c.name`,
   },
   {
-    claim: 'Row decoding inverts row encoding and rejects NULL on NOT NULL columns.',
-    code: `theorem decodeRow_encodeRow (s : Schema) (r : Row s) :
-    decodeRow s (encodeRow s r) = .ok r`,
+    claim: 'Emitted migration DDL parses back to the operation and normalized columns in every dialect.',
+    code: `theorem parseMigrationOpFor_emitMigrationOpFor (d : Dialect) (op : MigrationOp)
+    (hv : validMigrationOp op = true) :
+    parseMigrationOpFor d (emitMigrationOpFor d op) =
+      some (op.ddlNormFor d)`,
+  },
+  {
+    claim: 'Reported hazards mention data loss exactly for operations flagged as destructive.',
+    code: `theorem classifyMigrationOp_destructive (op : MigrationOp) :
+    (classifyMigrationOp op).any MigrationHazard.isDataLoss =
+      op.isDestructive`,
   },
 ]
 
@@ -172,14 +219,16 @@ function parseNat(raw: string, fallback: number): number {
   return Math.min(100000, Number(trimmed))
 }
 
-function runCompile(state: State): CompileReport {
+function runCompile(state: State): CompileReport | null {
+  if (state.mode === 'migrations') return null
+  const pg = state.usePostgres
   if (state.mode === 'select') {
     if (state.useInList) {
       const skus = state.skusText
         .split(',')
         .map(s => s.trim())
         .filter(Boolean)
-      return compileInList(skus)
+      return compileInList(skus, pg)
     }
     return compileSelect(
       state.nameFilter,
@@ -190,7 +239,11 @@ function runCompile(state: State): CompileReport {
       parseNat(state.limitVal, 10),
       state.useOffset,
       parseNat(state.offsetVal, 0),
+      pg,
     )
+  }
+  if (state.mode === 'aggregate') {
+    return compileAggregate(parseInt64(state.aggMinTotal, 10n), pg)
   }
   if (state.mode === 'upsert') {
     return compileUpsert(
@@ -198,22 +251,32 @@ function runCompile(state: State): CompileReport {
       state.itemName,
       parseInt64(state.quantity, 0n),
       parseInt64(state.updateQty, 0n),
+      pg,
     )
   }
   if (state.mode === 'mutate') {
     if (state.mutateKind === 'update') {
-      return compileUpdate(state.sku, parseInt64(state.updateQty, 0n))
+      return compileUpdate(state.sku, parseInt64(state.updateQty, 0n), pg)
     }
-    return compileDelete(state.sku)
+    return compileDelete(state.sku, pg)
   }
-  return compileCreateTable(state.ddlNotes, state.ddlIfNotExists)
+  if (state.ddlTarget === 'index') {
+    return compileCreateIndex(state.ddlIndexUnique, state.ddlIfNotExists, pg)
+  }
+  return compileCreateTable(state.ddlTarget === 'notes', state.ddlIfNotExists, pg)
 }
 
 export default function Demo() {
   const [state, setState] = useState<State>(initial)
   const edit = (patch: Partial<State>) => setState(old => ({ ...old, ...patch }))
   const report = runCompile(state)
+  const migrationReport = state.mode === 'migrations'
+    ? planMigrationDemo(state.migrationScenario, state.usePostgres)
+    : null
   const identReport = checkIdentifier(state.identInput)
+  const placeholder = state.usePostgres ? '$' : '?'
+  const dialectLabel = state.usePostgres ? 'PostgreSQL' : 'SQLite'
+  const active = report ?? migrationReport
 
   const baselineReport = state.mode === 'select' && !state.useInList
     ? compileSelect(
@@ -225,20 +288,29 @@ export default function Demo() {
       parseNat(state.limitVal, 10),
       state.useOffset,
       parseNat(state.offsetVal, 0),
+      state.usePostgres,
     )
     : null
 
   const showsInvariance = baselineReport !== null
+    && report !== null
     && state.nameFilter !== 'Matcha'
     && baselineReport.sql === report.sql
 
-  const checks = [
-    { label: `lexPieces round-trip (${String(report.pieceCount)} pieces)`, ok: report.lexRoundTripOk },
-    { label: 'parseStmt round-trip', ok: report.parseRoundTripOk },
-    { label: '?1..?N contiguous slots', ok: report.slotsContiguous },
+  const checks = report ? [
+    { label: `lexPiecesWith round-trip (${String(report.pieceCount)} pieces)`, ok: report.lexRoundTripOk },
+    { label: 'parseStmtFor round-trip', ok: report.parseRoundTripOk },
+    { label: `${placeholder}1..${placeholder}N contiguous slots`, ok: report.slotsContiguous },
     { label: 'eraseRawStmt SQL invariant', ok: report.erasedSqlMatches },
     { label: 'No NUL bytes', ok: report.noNulBytes },
-  ]
+  ] : []
+
+  const migrationChecks = migrationReport ? [
+    { label: 'parseMigrationOpFor round-trip', ok: migrationReport.parseRoundTripOk },
+    { label: 'lexPiecesWith round-trip', ok: migrationReport.lexRoundTripOk },
+    { label: `${placeholder}1..${placeholder}N contiguous slots`, ok: migrationReport.slotsContiguous },
+    { label: 'No NUL bytes', ok: migrationReport.noNulBytes },
+  ] : []
 
   return <>
     <PageHead>
@@ -249,17 +321,33 @@ export default function Demo() {
 
     <div className="quill-io">
       <div className="quill-in">
+        <div className="field">
+          <span className="label">SQL dialect</span>
+          <RadioGroup
+            className="seg"
+            aria-label="SQL dialect"
+            orientation="horizontal"
+            value={state.usePostgres ? 'postgres' : 'sqlite'}
+            onChange={v => edit({ usePostgres: v === 'postgres' })}
+          >
+            <Radio value="sqlite">SQLite (?1)</Radio>
+            <Radio value="postgres">PostgreSQL ($1)</Radio>
+          </RadioGroup>
+        </div>
+
         <RadioGroup
-          className="seg"
+          className="seg quill-modes"
           aria-label="Statement kind"
           orientation="horizontal"
           value={state.mode}
           onChange={v => edit({ mode: v as Mode })}
         >
           <Radio value="select">SELECT</Radio>
+          <Radio value="aggregate">GROUP BY</Radio>
           <Radio value="upsert">UPSERT</Radio>
           <Radio value="mutate">DML</Radio>
           <Radio value="ddl">DDL</Radio>
+          <Radio value="migrations">Migrations</Radio>
         </RadioGroup>
 
         {state.mode === 'select' && <>
@@ -343,6 +431,17 @@ export default function Demo() {
           </>}
         </>}
 
+        {state.mode === 'aggregate' && <>
+          <TextField className="field" value={state.aggMinTotal} onChange={aggMinTotal => edit({ aggMinTotal })}>
+            <Label>HAVING threshold (<code>SUM(quantity) &gt;= Int64</code>)</Label>
+            <Input className="input" inputMode="numeric" maxLength={24} />
+          </TextField>
+          <p className="quill-note">
+            Groups by <code>items.name</code>, projects <code>COUNT(*)</code> as <code>Int64</code> and
+            <code>SUM(quantity)</code> as <code>Option Int64</code>.
+          </p>
+        </>}
+
         {state.mode === 'upsert' && <>
           <TextField className="field" value={state.sku} onChange={sku => edit({ sku })}>
             <Label>SKU (<code>UNIQUE</code> conflict key)</Label>
@@ -390,14 +489,27 @@ export default function Demo() {
         {state.mode === 'ddl' && <>
           <RadioGroup
             className="seg"
-            aria-label="Table schema"
+            aria-label="DDL object"
             orientation="horizontal"
-            value={state.ddlNotes ? 'notes' : 'items'}
-            onChange={v => edit({ ddlNotes: v === 'notes' })}
+            value={state.ddlTarget}
+            onChange={v => edit({ ddlTarget: v as DdlTarget })}
           >
             <Radio value="items">items</Radio>
             <Radio value="notes">notes</Radio>
+            <Radio value="index">index</Radio>
           </RadioGroup>
+          {state.ddlTarget === 'index' && (
+            <div className="quill-checks">
+              <label className="quill-check">
+                <input
+                  type="checkbox"
+                  checked={state.ddlIndexUnique}
+                  onChange={e => edit({ ddlIndexUnique: e.target.checked })}
+                />
+                <span>Emit <code>UNIQUE</code></span>
+              </label>
+            </div>
+          )}
           <div className="quill-checks">
             <label className="quill-check">
               <input
@@ -408,6 +520,35 @@ export default function Demo() {
               <span>Emit <code>IF NOT EXISTS</code></span>
             </label>
           </div>
+          {state.ddlTarget === 'notes' && (
+            <p className="quill-note">
+              Foreign key <code>REFERENCES "items" ("id") ON DELETE CASCADE</code> is emitted and parsed back by the Lean parser.
+            </p>
+          )}
+          {state.ddlTarget === 'index' && (
+            <p className="quill-note">
+              Index columns <code>name</code> and <code>quantity</code> are checked against the <code>items</code> schema at elaboration time.
+            </p>
+          )}
+        </>}
+
+        {state.mode === 'migrations' && <>
+          <RadioGroup
+            className="seg quill-modes"
+            aria-label="Migration scenario"
+            orientation="horizontal"
+            value={String(state.migrationScenario)}
+            onChange={v => edit({ migrationScenario: Number(v) })}
+          >
+            <Radio value="0">Add column</Radio>
+            <Radio value="1">Lossless rebuild</Radio>
+            <Radio value="2">Drop column</Radio>
+            <Radio value="3">NOT NULL rebuild</Radio>
+          </RadioGroup>
+          <p className="quill-note">
+            The planner chooses <code>ALTER TABLE</code>, a four-statement row-copying rebuild, or a destructive recreate,
+            then classifies every hazard.
+          </p>
         </>}
 
         <div className="quill-try" role="group" aria-label="Examples">
@@ -422,92 +563,152 @@ export default function Demo() {
 
       <div className="quill-out">
         <div className="quill-head">
-          <h2>Compiled SQLite statement</h2>
-          {report.ok ? (
+          <h2>{state.mode === 'migrations' ? `Planned ${dialectLabel} migration` : `Compiled ${dialectLabel} statement`}</h2>
+          {active?.ok ? (
             <span className="state ok" aria-live="polite" aria-atomic="true">
               <ShieldCheck size={16} aria-hidden />Compiled & verified
             </span>
           ) : (
             <span className="state err" aria-live="polite" aria-atomic="true">
-              <X size={16} aria-hidden />{report.error}
+              <X size={16} aria-hidden />{active?.error || 'Compilation failed'}
             </span>
           )}
         </div>
 
-        <pre className="term">{report.sql || report.error}</pre>
+        {report && <>
+          <pre className="term">{report.sql || report.error}</pre>
 
-        {showsInvariance && (
-          <div className="quill-invariance">
-            <strong>Parameter invariance:</strong> SQL text is byte-for-byte identical to the baseline query with <code>name = "Matcha"</code>. User input stays in <code>?1</code>, so prepared-statement caching keyed by <code>sql</code> hits directly.
+          {showsInvariance && (
+            <div className="quill-invariance">
+              <strong>Parameter invariance:</strong> SQL text is byte-for-byte identical to the baseline query with <code>name = "Matcha"</code>. User input stays in <code>{placeholder}1</code>, so prepared-statement caching keyed by <code>sql</code> hits directly.
+            </div>
+          )}
+
+          <div className="quill-badges" aria-label="Live Lean round-trip checks">
+            {checks.map(check => (
+              <span key={check.label} className={`quill-badge ${check.ok ? 'ok' : 'err'}`}>
+                {check.ok ? <Check size={14} aria-hidden /> : <X size={14} aria-hidden />}
+                {check.label}
+              </span>
+            ))}
           </div>
-        )}
 
-        <div className="quill-badges" aria-label="Live Lean round-trip checks">
-          {checks.map(check => (
-            <span key={check.label} className={`quill-badge ${check.ok ? 'ok' : 'err'}`}>
-              {check.ok ? <Check size={14} aria-hidden /> : <X size={14} aria-hidden />}
-              {check.label}
+          <div className="quill-grid">
+            <div className="quill-sub">
+              <h3>Bound parameters ({report.params.length})</h3>
+              {report.params.length === 0 ? (
+                <p className="quill-empty">No bound parameters for this statement.</p>
+              ) : (
+                <table className="quill-table">
+                  <thead>
+                    <tr>
+                      <th>Slot</th>
+                      <th>Type</th>
+                      <th>Value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {report.params.map(p => (
+                      <tr key={String(p.slot)}>
+                        <td className="mono">{placeholder}{String(p.slot)}</td>
+                        <td className="mono">{p.sqlType}</td>
+                        <td className="mono">{p.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+
+            <div className="quill-sub">
+              <h3>Typed output schema ({report.columns.length})</h3>
+              {report.columns.length === 0 ? (
+                <p className="quill-empty">DDL statement returns no rows.</p>
+              ) : (
+                <table className="quill-table">
+                  <thead>
+                    <tr>
+                      <th>Column</th>
+                      <th>Lean type</th>
+                      <th>Nullability</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {report.columns.map(col => (
+                      <tr key={col.name}>
+                        <td className="mono">{col.name}</td>
+                        <td className="mono">{col.leanType}</td>
+                        <td>
+                          <span className={`quill-tag ${col.nullable ? 'null' : ''}`}>
+                            {col.nullable ? 'NULL' : 'NOT NULL'}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </div>
+        </>}
+
+        {migrationReport && <>
+          <div className="quill-migration-meta">
+            <span className={`quill-tag ${migrationReport.isDestructive ? 'danger' : 'safe'}`}>
+              {migrationReport.isDestructive ? 'Destructive' : 'Non-destructive'}
             </span>
-          ))}
-        </div>
+            <span className="quill-migration-label">{migrationReport.label}</span>
+          </div>
 
-        <div className="quill-grid">
-          <div className="quill-sub">
-            <h3>Bound parameters ({report.params.length})</h3>
-            {report.params.length === 0 ? (
-              <p className="quill-empty">No bound parameters for this statement.</p>
-            ) : (
-              <table className="quill-table">
-                <thead>
-                  <tr>
-                    <th>Slot</th>
-                    <th>Type</th>
-                    <th>Value</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {report.params.map(p => (
-                    <tr key={String(p.slot)}>
-                      <td className="mono">?{String(p.slot)}</td>
-                      <td className="mono">{p.sqlType}</td>
-                      <td className="mono">{p.value}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+          {migrationReport.hazards.length > 0 && (
+            <div className="quill-badges" aria-label="Migration hazards">
+              {migrationReport.hazards.map((hazard, index) => (
+                <span key={`${hazard}-${String(index)}`} className="quill-badge warn">{hazard}</span>
+              ))}
+            </div>
+          )}
+
+          <pre className="term">
+            {migrationReport.statements.map(statement => `${statement};`).join('\n')}
+          </pre>
+
+          <div className="quill-badges" aria-label="Live Lean migration checks">
+            {migrationChecks.map(check => (
+              <span key={check.label} className={`quill-badge ${check.ok ? 'ok' : 'err'}`}>
+                {check.ok ? <Check size={14} aria-hidden /> : <X size={14} aria-hidden />}
+                {check.label}
+              </span>
+            ))}
           </div>
 
           <div className="quill-sub">
-            <h3>Typed output schema ({report.columns.length})</h3>
-            {report.columns.length === 0 ? (
-              <p className="quill-empty">DDL statement returns no rows.</p>
-            ) : (
-              <table className="quill-table">
-                <thead>
-                  <tr>
-                    <th>Column</th>
-                    <th>Lean type</th>
-                    <th>Nullability</th>
+            <h3>Planned operations ({migrationReport.steps.length})</h3>
+            <table className="quill-table">
+              <thead>
+                <tr>
+                  <th>Operation</th>
+                  <th>Statements</th>
+                  <th>Hazards</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody>
+                {migrationReport.steps.map((step, index) => (
+                  <tr key={`${step.opKind}-${String(index)}`}>
+                    <td className="mono">{step.opKind}</td>
+                    <td className="mono">{String(step.statements.length)}</td>
+                    <td className="mono">{step.hazards.length === 0 ? 'none' : step.hazards.join(', ')}</td>
+                    <td>
+                      <span className={`quill-tag ${step.destructive ? 'danger' : 'safe'}`}>
+                        {step.destructive ? 'destructive' : 'safe'}
+                      </span>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {report.columns.map(col => (
-                    <tr key={col.name}>
-                      <td className="mono">{col.name}</td>
-                      <td className="mono">{col.leanType}</td>
-                      <td>
-                        <span className={`quill-tag ${col.nullable ? 'null' : ''}`}>
-                          {col.nullable ? 'NULL' : 'NOT NULL'}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </>}
       </div>
     </div>
 
@@ -533,7 +734,7 @@ export default function Demo() {
     <div className="prose">
       <h2>Why two compiler layers</h2>
       <p>
-        SQLite silently turns an unknown double-quoted identifier into a string literal, and treats skipped bind slots as <code>NULL</code>. leanquill checks column names, types, and <code>LEFT JOIN</code> nullability in Lean before lowering to a first-order AST where every column reference is table-qualified, every value becomes a contiguous <code>?1..?N</code> parameter, and both the lexer and parser invert the emitted SQL. Switch between <code>LEFT JOIN</code> and <code>INNER JOIN</code> above to watch <code>note_id</code> flip between <code>Option Int64</code> and <code>Int64</code>.
+        SQLite silently turns an unknown double-quoted identifier into a string literal, and treats skipped bind slots as <code>NULL</code>. leanquill checks column names, types, and <code>LEFT JOIN</code> nullability in Lean before lowering to a first-order AST where every column reference is table-qualified, every value becomes a contiguous parameter in the selected dialect, and both the lexer and parser invert the emitted SQL. Switch between SQLite and PostgreSQL to see <code>?1</code> become <code>$1</code> and <code>STRICT</code> DDL become <code>BIGINT</code>. The migration planner reuses the same token pipeline for <code>ALTER TABLE</code>, indexes, and four-statement table rebuilds that copy every preserved row.
       </p>
     </div>
 

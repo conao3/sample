@@ -93,6 +93,11 @@
   background: var(--err-bg);
   color: var(--err);
 }
+.quill-badge.warn {
+  border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
 .quill-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -140,6 +145,40 @@
 .quill-tag.null {
   background: var(--warn-bg);
   color: var(--warn);
+}
+.quill-tag.danger {
+  background: var(--err-bg);
+  color: var(--err);
+}
+.quill-tag.safe {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.quill-migration-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.quill-migration-label {
+  font-size: .875rem;
+  color: var(--body);
+}
+.quill-note {
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.quill-note code {
+  font-size: .75rem;
+}
+.quill-modes {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.quill-modes > * {
+  flex: 1 1 auto;
+  padding: 0 8px;
 }
 .quill-ident {
   margin-top: 28px;
