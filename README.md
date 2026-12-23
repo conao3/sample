@@ -41,6 +41,14 @@ The task list lives in `demos/leanact/lean/`, and the page build uses the commit
 nix shell github:conao3/lean-leanfran/v0.27.0 nixpkgs#lean4 -c sh -c 'lake build --wfail && leanfran generate'
 ```
 
+## Regenerate the leanquill module
+
+The SQL compiler demo entry points live in `demos/leanquill/lean/`, and the page build uses the committed `demos/leanquill/quill-api.ts`. After changing the Lean sources, run this in `demos/leanquill/lean/`.
+
+```sh
+nix shell github:conao3/lean-leanfran/v0.28.1 nixpkgs#lean4 -c sh -c 'lake build --wfail && leanfran generate'
+```
+
 ## Rebuild the two Wasm engines
 
 The page builds use the committed engines and test them in Node. Regenerate them after changing Lean inputs. Install [leanfran 0.20.0](https://github.com/conao3/lean-leanfran/releases/tag/v0.20.0) on PATH. From the repository root on Linux, run
