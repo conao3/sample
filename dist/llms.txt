@@ -6,6 +6,7 @@
 
 ## Examples
 
+- [leanact](https://sample.conao3.com/leanact/): Add, search and filter tasks in a React app written in Lean. See how leanact handles repeated submits, late replies and text typed mid-request.
 - [leancent](https://sample.conao3.com/leancent/): Divide an amount evenly or by weight. See how leancent handles every last cent in USD and JPY.
 - [leandantic](https://sample.conao3.com/leandantic/): Try an input against a Lean model. Compare strict and flexible validation and see exactly which fields fail.
 - [leanpact](https://sample.conao3.com/leanpact/): Find out whether an API change breaks old requests. See a concrete example when a schema rejects a previously valid input.

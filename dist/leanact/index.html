@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="conao3">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>leanact | Add tasks without double submits</title>
+  <link rel="canonical" href="https://sample.conao3.com/leanact/">
+  <meta name="description" content="Add, search and filter tasks in a React app written in Lean. See how leanact handles repeated submits, late replies and text typed mid-request.">
+  <meta name="keywords" content="Lean 4, leanfran, leanact, interactive examples">
+  <meta property="og:title" content="leanact | Add tasks without double submits">
+  <meta property="og:description" content="Add, search and filter tasks in a React app written in Lean. See how leanact handles repeated submits, late replies and text typed mid-request.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sample.conao3.com/leanact/">
+  <meta property="og:image" content="https://sample.conao3.com/og/leanact.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@conao_3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://sample.conao3.com/leanact/","name":"leanact","description":"Add, search and filter tasks in a React app written in Lean. See how leanact handles repeated submits, late replies and text typed mid-request.","image":"https://sample.conao3.com/og/leanact.png","author":{"@type":"Person","name":"conao3","url":"https://s.conao3.com/"},"applicationCategory":"DeveloperApplication","operatingSystem":"Web","softwareVersion":"0.1.0"}</script>
+  <script type="module" crossorigin src="/leanact/assets/index-DwBQTraE.js"></script>
+  <link rel="stylesheet" crossorigin href="/leanact/assets/index-B7QIZ_yj.css">
+</head>
+<body>
+  <div id="root"><link rel="preload" as="image" href="/icon.jpg"/><div class="bench"><header class="top"><a class="brand" href="/"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#18181b"></rect><path d="M11 8v16M11 16h11" stroke="#fff" stroke-width="3" fill="none"></path></svg>Sample</a><span class="tagline">Lean 4 libraries you can run in your browser</span><a class="source" href="https://github.com/conao3/sample/tree/master/demos/leanact"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>Source</a><a class="profile" href="https://s.conao3.com/"><img src="/icon.jpg" alt="" width="22" height="22"/><span>conao3</span></a></header><nav class="rail" aria-label="Examples"><div class="rail-head"><span>Examples</span><span>4</span></div><ul><li><a href="/leanact/" aria-current="page"><span class="rail-name"><b>leanact</b><span>v<!-- -->0.1.0</span></span><span class="rail-title">Add tasks without double submits</span></a></li><li><a href="/leancent/"><span class="rail-name"><b>leancent</b><span>v<!-- -->0.2.1</span></span><span class="rail-title">Split money without losing a cent</span></a></li><li><a href="/leandantic/"><span class="rail-name"><b>leandantic</b><span>v<!-- -->0.1.0</span></span><span class="rail-title">Validate a JSON record</span></a></li><li><a href="/leanpact/"><span class="rail-name"><b>leanpact</b><span>v<!-- -->0.2.0</span></span><span class="rail-title">Compare two JSON schemas</span></a></li></ul><div class="rail-foot"><p>Each example runs verified Lean code compiled to TypeScript or WebAssembly.</p><nav class="links" aria-label="More from conao3"><a href="https://s.conao3.com/">Blog</a><a href="https://s.conao3.com/en/portfolio/">Portfolio</a><a href="https://s.conao3.com/en/contributions/">Contributions</a><a href="https://s.conao3.com/sites/">Sites</a><a href="https://github.com/conao3/">GitHub</a><a href="https://x.com/conao_3">X</a></nav></div></nav><nav class="switch" aria-label="Examples"><a href="/leanact/" aria-current="page">leanact</a><a href="/leancent/">leancent</a><a href="/leandantic/">leandantic</a><a href="/leanpact/">leanpact</a></nav><main class="main"><div class="head"><div><h1>Add tasks without double submits</h1><p class="meta"><a href="https://github.com/conao3/lean-leanact/releases/tag/v0.1.0">leanact<!-- --> <span class="mono">v<!-- -->0.1.0</span></a> · <!-- -->Lean → TypeScript</p></div><div class="actions"><button class="btn sm" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" id="react-aria-_R_hc_"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Reset</button></div></div><div class="todo-io"><div class="todo-in"><form class="field"><label for="todo-draft">New task</label><div class="todo-add"><input id="todo-draft" type="text" class="input" placeholder="Water the plants" autoComplete="off" value=""/><button type="submit" class="btn todo-submit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Add</button></div></form><div class="field"><div class="todo-search-head"><label for="todo-search">Search</label><span role="status"></span></div><div class="todo-search"><input id="todo-search" type="search" class="input" placeholder="bread" autoComplete="off" value=""/></div></div><div class="seg" role="group" aria-label="Filter tasks"><button type="button" aria-pressed="true">All<span>3</span></button><button type="button" aria-pressed="false">Active<span>2</span></button><button type="button" aria-pressed="false">Completed<span>1</span></button></div></div><div class="todo-out"><div class="todo-head"><h2>Tasks</h2><span class="state">1 of 3 done</span><button type="button" class="btn sm">Clear completed</button></div><ul class="todo-list"><li><label><input type="checkbox"/><span>Book train tickets to Kyoto</span></label><button type="button" class="todo-icon" aria-label="Delete Book train tickets to Kyoto"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash lucide-trash-2" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></li><li><label><input type="checkbox" checked=""/><span>Send the monthly invoice</span></label><button type="button" class="todo-icon" aria-label="Delete Send the monthly invoice"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash lucide-trash-2" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></li><li><label><input type="checkbox"/><span>Pick up bread and coffee</span></label><button type="button" class="todo-icon" aria-label="Delete Pick up bread and coffee"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash lucide-trash-2" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></li></ul></div></div><div class="prose"><h2>Try to break it</h2><p>Each add takes about a second. Press Enter twice, or start typing the next task before the first one lands. Short searches answer later than long ones, so type a word quickly and the late replies are dropped.</p></div><div class="todo-proofs"><section class="section"><h2>Proved in Lean</h2><ul><li><p>Add is disabled exactly while a request is pending.</p><pre class="code">theorem view_submit_disabled_iff_pending
+    (m : Model) :
+    (view m).toWire.anyElem
+      (isSubmitButton true) = true ↔
+    m.domain.draft.pending.isSome = true</pre></li><li><p>Submitting again while pending sends nothing, even from an outdated render.</p><pre class="code">theorem dispatch_submit_while_pending_noop
+    (rendered latest : Model) (handler : Nat)
+    (emitted : (view rendered).toWire.anyElem
+      (isSubmitForm handler) = true)
+    (pending :
+      latest.domain.draft.pending.isSome = true) :
+    program.dispatch rendered latest handler .unit =
+      (latest, [])</pre></li><li><p>Text typed after a submit survives its success.</p><pre class="code">theorem keep_edited_draft (m : Model)
+    (typed title : String)
+    (idle : m.domain.draft.pending = none) :
+    let submitted :=
+      (update m (.domain .submitDraft)).1
+    let edited := (update submitted
+      (.domain (.editDraft typed))).1
+    let answered := (update edited
+      (.domain (.addSucceeded
+        m.domain.draft.nextId title))).1
+    answered.domain.draft.text = typed ∧
+      answered.domain.draft.pending = none</pre></li><li><p>A reply to an older search changes nothing.</p><pre class="code">theorem stale_search_ignored (m : Model)
+    (ticket : Ticket) (ids : List Nat)
+    (stale : ticket ≠ m.domain.search.current) :
+    update m (.domain (.searchResolved ticket ids)) =
+      (m, [])</pre></li><li><p>Switching the filter leaves the tasks, the draft and the search alone.</p><pre class="code">theorem local_filter_isolated
+    (m : Model) (filter : Filter) :
+    (update m (.localOp
+      (.setFilter filter))).1.domain = m.domain ∧
+    (update m (.localOp
+      (.setFilter filter))).2 = []</pre></li></ul></section></div><footer class="foot"><nav class="links" aria-label="More from conao3"><a href="https://s.conao3.com/">Blog</a><a href="https://s.conao3.com/en/portfolio/">Portfolio</a><a href="https://s.conao3.com/en/contributions/">Contributions</a><a href="https://s.conao3.com/sites/">Sites</a><a href="https://github.com/conao3/">GitHub</a><a href="https://x.com/conao_3">X</a></nav></footer></main></div></div>
+</body>
+</html>
