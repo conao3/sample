@@ -87,7 +87,7 @@ def trim (text : String) : String :=
   String.ofList (dropBlank (dropBlank text.toList).reverse).reverse
 
 def matchSummary (count : Nat) : String :=
-  if count == 1 then "1 match" else natToString count ++ " matches"
+  if count == 1 then "1 match" else toString count ++ " matches"
 
 /-! ## Transitions -/
 

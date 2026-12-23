@@ -30,13 +30,19 @@ export function createTodoStore(): LeanactStore<Model, Msg> {
         switch (cmd.ctor) {
           case 'postTodo': {
             const { reqId, title } = cmd
-            setTimeout(() => send({ ctor: 'addSucceeded', reqId, title }), addDelay)
+            setTimeout(
+              () => send({ ctor: 'domain', msg: { ctor: 'addSucceeded', reqId, title } }),
+              addDelay,
+            )
             break
           }
           case 'runSearch': {
             const { ticket, query } = cmd
             const ids = findMatches(store.getState().domain.items, query)
-            setTimeout(() => send({ ctor: 'searchResolved', ticket, ids }), searchDelay(query))
+            setTimeout(
+              () => send({ ctor: 'domain', msg: { ctor: 'searchResolved', ticket, ids } }),
+              searchDelay(query),
+            )
             break
           }
           case 'focusInput':

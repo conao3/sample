@@ -38,7 +38,7 @@ def visibleItems (m : Model) : List TodoItem :=
 def progressLabel (items : List TodoItem) : String :=
   if items.isEmpty then "No tasks"
   else if activeCount items == 0 then "All done"
-  else natToString (completedCount items) ++ " of " ++ natToString items.length ++ " done"
+  else toString (completedCount items) ++ " of " ++ toString items.length ++ " done"
 
 def emptyLabel (m : Model) : String :=
   if m.domain.matchingIds.isSome then "No tasks match your search"
@@ -114,7 +114,7 @@ def filterTab (current filter : Filter) (label : String) (count : Nat) : Node :=
     "aria-pressed" := boolText (current = filter),
     onClick := .localOp (.setFilter filter) }
     (Html.text label)
-    [span (Html.text (natToString count))]]
+    [span (Html.text (toString count))]]
 
 def filterBar (current : Filter) (items : List TodoItem) : Node :=
   hiccup! [div { className := "seg", role := "group", "aria-label" := "Filter tasks" }
@@ -138,7 +138,7 @@ def listHeader (items : List TodoItem) : Node :=
     ?(clearButton items)]
 
 def itemRow (item : TodoItem) : Node :=
-  hiccup! [li { key := natToString item.id }
+  hiccup! [li { key := toString item.id }
     [label
       [input {
         type := "checkbox",
