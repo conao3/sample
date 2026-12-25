@@ -13,6 +13,7 @@ const checking = process.argv.includes('--check')
 const slugs = readdirSync('demos', { withFileTypes: true })
   .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
   .map(entry => entry.name).sort()
+assert.ok(!slugs.includes('site'), 'demos/site conflicts with the homepage image at /og/site.png')
 const pages = ['site', ...slugs].map(slug => {
   assert.match(slug, /^[a-z0-9-]+$/)
   const path = slug === 'site' ? 'site' : `demos/${slug}`
@@ -21,6 +22,7 @@ const pages = ['site', ...slugs].map(slug => {
     assert.ok(typeof field === 'string' && field.trim(), path)
     assert.doesNotMatch(field, /[\u00b7\u30fb\u2014\n]/u, path)
   }
+  if (slug !== 'site') assert.equal(name.toLowerCase(), slug, path + '/about.json name must match the directory ignoring case')
   const url = slug === 'site' ? base + '/' : `${base}/${slug}/`
   return { name, title, description, slug, url }
 })
