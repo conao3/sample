@@ -7,6 +7,8 @@ export class InputError extends Error {}
 
 export function checkInput(input: string) {
   if (input.includes('\0')) throw new InputError('Input contains a NUL character.')
+  // With the `u` flag, a surrogate range only matches surrogates outside a valid pair.
+  if (/[\ud800-\udfff]/u.test(input)) throw new InputError('Input contains an unpaired surrogate.')
   if (input.length > 65536) throw new InputError('Input is too long.')
 }
 

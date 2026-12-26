@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Button, Input, Label, Radio, RadioGroup, TextField } from 'react-aria-components'
 import { Check, RotateCcw, ShieldCheck, X } from 'lucide-react'
 import { PageHead, Section } from './Page'
@@ -15,6 +15,7 @@ import {
   planMigrationDemo,
   type CompileReport,
 } from './quill-api'
+import { wellFormed } from './text'
 import './demo.css'
 
 type Mode = 'select' | 'aggregate' | 'upsert' | 'mutate' | 'ddl' | 'migrations'
@@ -43,7 +44,6 @@ interface State {
   ddlTarget: DdlTarget
   ddlIndexUnique: boolean
   ddlIfNotExists: boolean
-  identInput: string
 }
 
 const initial: State = {
@@ -69,8 +69,8 @@ const initial: State = {
   ddlTarget: 'items',
   ddlIndexUnique: true,
   ddlIfNotExists: true,
-  identInput: 'items "quoted"; --',
 }
+const initialIdent = 'items "quoted"; --'
 
 const presets: { label: string, patch: Partial<State> }[] = [
   {
@@ -268,17 +268,19 @@ function runCompile(state: State): CompileReport | null {
 
 export default function Demo() {
   const [state, setState] = useState<State>(initial)
-  const edit = (patch: Partial<State>) => setState(old => ({ ...old, ...patch }))
-  const report = runCompile(state)
-  const migrationReport = state.mode === 'migrations'
+  const [identInput, setIdentInput] = useState(initialIdent)
+  const edit = (patch: Partial<State>) => setState(old => ({ ...old, ...wellFormed(patch) }))
+  // The compiler and the identifier check are independent, so neither reruns for the other's edits.
+  const report = useMemo(() => runCompile(state), [state])
+  const migrationReport = useMemo(() => state.mode === 'migrations'
     ? planMigrationDemo(state.migrationScenario, state.usePostgres)
-    : null
-  const identReport = checkIdentifier(state.identInput)
+    : null, [state])
+  const identReport = useMemo(() => checkIdentifier(identInput), [identInput])
   const placeholder = state.usePostgres ? '$' : '?'
   const dialectLabel = state.usePostgres ? 'PostgreSQL' : 'SQLite'
   const active = report ?? migrationReport
 
-  const baselineReport = state.mode === 'select' && !state.useInList
+  const baselineReport = useMemo(() => state.mode === 'select' && !state.useInList
     ? compileSelect(
       'Matcha',
       parseInt64(state.minQty, 0n),
@@ -290,7 +292,7 @@ export default function Demo() {
       parseNat(state.offsetVal, 0),
       state.usePostgres,
     )
-    : null
+    : null, [state])
 
   const showsInvariance = baselineReport !== null
     && report !== null
@@ -314,7 +316,7 @@ export default function Demo() {
 
   return <>
     <PageHead>
-      <Button className="btn sm" onPress={() => setState(initial)}>
+      <Button className="btn sm" onPress={() => { setState(initial); setIdentInput(initialIdent) }}>
         <RotateCcw size={16} aria-hidden />Reset
       </Button>
     </PageHead>
@@ -721,7 +723,7 @@ export default function Demo() {
         </span>
       </div>
       <div className="quill-ident-io">
-        <TextField className="field" value={state.identInput} onChange={identInput => edit({ identInput })}>
+        <TextField className="field" value={identInput} onChange={value => setIdentInput(wellFormed({ value }).value)}>
           <Label>SQL table or column identifier</Label>
           <Input className="input" maxLength={120} />
         </TextField>

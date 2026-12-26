@@ -101,8 +101,10 @@ structure MigrationReport where
 private def dialectOf (usePostgres : Bool) : Dialect :=
   if usePostgres then .postgres else .sqlite
 
-private def primLabel : SqlPrim → String
-  | .int => "INTEGER"
+private def primLabel (d : Dialect) : SqlPrim → String
+  | .int => match d with
+    | .sqlite => "INTEGER"
+    | .postgres => "BIGINT"
   | .text => "TEXT"
   | .bool => "INTEGER (Bool)"
 
@@ -113,10 +115,10 @@ private def leanTypeLabel (t : SqlType) : String :=
     | .bool => "Bool"
   if t.nullable then "Option " ++ base else base
 
-private def schemaCols (s : Schema) : List OutputCol :=
+private def schemaCols (d : Dialect) (s : Schema) : List OutputCol :=
   s.map fun c =>
     { name := c.name
-      sqlType := primLabel c.sqlType.prim
+      sqlType := primLabel d c.sqlType.prim
       leanType := leanTypeLabel c.sqlType
       nullable := c.sqlType.nullable }
 
@@ -126,13 +128,13 @@ private def paramValueText : SqlValue → String × Bool
   | .bool b => (if b then "true (1)" else "false (0)", false)
   | .null => ("NULL", true)
 
-private def formatBoundParams (ps : List TypedParam) : List BoundParam :=
+private def formatBoundParams (d : Dialect) (ps : List TypedParam) : List BoundParam :=
   let rec go (idx : Nat) : List TypedParam → List BoundParam
     | [] => []
     | p :: rest =>
       let (txt, isNull) := paramValueText p.value
       { slot := idx
-        sqlType := primLabel p.sqlType.prim
+        sqlType := primLabel d p.sqlType.prim
         value := txt
         isNull := isNull } :: go (idx + 1) rest
   go 1 ps
@@ -149,7 +151,7 @@ private def buildReport (usePostgres : Bool) (raw : RawStmt) (outSchema : Schema
       error := compileErrorText e
       sql := ""
       params := []
-      columns := schemaCols outSchema
+      columns := schemaCols d outSchema
       pieceCount := 0
       slotsContiguous := false
       lexRoundTripOk := false
@@ -172,8 +174,8 @@ private def buildReport (usePostgres : Bool) (raw : RawStmt) (outSchema : Schema
     { ok := true
       error := ""
       sql := compiled.sql
-      params := formatBoundParams compiled.params
-      columns := schemaCols outSchema
+      params := formatBoundParams d compiled.params
+      columns := schemaCols d outSchema
       pieceCount := pieces.length
       slotsContiguous := slotsOk
       lexRoundTripOk := lexOk

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Button, Label, Switch, TextArea, TextField } from 'react-aria-components'
 import { ArrowRight, CircleCheck, CircleX, LoaderCircle, RotateCcw } from 'lucide-react'
 import { InputError, runLean } from './engine'
+import { parseSubmitted } from './submitted'
 import { PageHead, Section } from './Page'
 import source from './DemoBridge.lean?raw'
 import './demo.css'
@@ -22,7 +23,7 @@ const examples = [
 function Outcome({ result, input }: { result: Result, input: string }) {
   // Show the submitted values for comparison only. Lean decides whether the text is valid.
   let original: Partial<Record<Field, unknown>> | undefined
-  try { original = JSON.parse(input) } catch { /* The parsers can accept different syntax. */ }
+  try { original = parseSubmitted(input) } catch { /* The parsers can accept different syntax. */ }
   const given = (field: Field) => original && typeof original === 'object' && field in original
     ? JSON.stringify(original[field]) : undefined
 

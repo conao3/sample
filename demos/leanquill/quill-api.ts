@@ -9122,7 +9122,7 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_checkMigrationStmts(x_1: numbe
         switch (x_24) {
           case 0: {
             x_16 = x_21
-            x_17 = x_22
+            x_17 = x_23
             x_18 = x_25
             x_19 = x_24
             __blk = 3
@@ -9130,9 +9130,9 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_checkMigrationStmts(x_1: numbe
           }
           case 1: {
             x_16 = x_21
-            x_17 = x_22
+            x_17 = x_23
             x_18 = x_25
-            x_19 = x_23
+            x_19 = x_22
             __blk = 3
             continue
           }
@@ -9153,10 +9153,10 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_checkMigrationStmts(x_1: numbe
             const x_38: Obj = L.lean_ctor_get(x_36, 1)
             L.lean_inc(x_38)
             L.lean_dec(x_36)
-            const x_39: number = L.lean_unbox(x_38)
-            L.lean_dec(x_38)
-            const x_40: number = L.lean_unbox(x_37)
+            const x_39: number = L.lean_unbox(x_37)
             L.lean_dec(x_37)
+            const x_40: number = L.lean_unbox(x_38)
+            L.lean_dec(x_38)
             x_21 = x_34
             x_22 = x_39
             x_23 = x_40
@@ -9174,10 +9174,10 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_checkMigrationStmts(x_1: numbe
             const x_43: Obj = L.lean_ctor_get(x_36, 1)
             L.lean_inc(x_43)
             L.lean_dec(x_36)
-            const x_44: number = L.lean_unbox(x_43)
-            L.lean_dec(x_43)
-            const x_45: number = L.lean_unbox(x_42)
+            const x_44: number = L.lean_unbox(x_42)
             L.lean_dec(x_42)
+            const x_45: number = L.lean_unbox(x_43)
+            L.lean_dec(x_43)
             const x_46: number = L.lean_unbox(x_41)
             L.lean_dec(x_41)
             x_21 = x_34
@@ -14156,39 +14156,39 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_paramValueText(x_1: Obj): Obj 
   }
 }
 
-function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc(x_1: Obj, x_2: Obj): Obj | L.Bounce {
-  let x_4!: Obj
+function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc(x_1: number, x_2: Obj, x_3: Obj): Obj | L.Bounce {
   let x_5!: Obj
-  let x_7!: Obj
-  let x_8!: number
-  let x_22!: Obj
+  let x_6!: Obj
+  let x_8!: Obj
+  let x_9!: number
+  let x_23!: Obj
   let __blk: number = 0
   for (;;) {
     switch (__blk) {
       case 0: {
-        switch (L.lean_tag(x_2)) {
+        switch (L.lean_tag(x_3)) {
           case 0: {
-            L.lean_dec(x_1)
-            const x_3: Obj = 0
-            return x_3
+            L.lean_dec(x_2)
+            const x_4: Obj = 0
+            return x_4
           }
           case 1: {
-            x_4 = L.lean_ctor_get(x_2, 0)
-            x_5 = L.lean_ctor_get(x_2, 1)
-            const x_24: number = L.lean_is_shared(x_2)
-            switch (x_24) {
+            x_5 = L.lean_ctor_get(x_3, 0)
+            x_6 = L.lean_ctor_get(x_3, 1)
+            const x_25: number = L.lean_is_shared(x_3)
+            switch (x_25) {
               case 0: {
-                x_7 = x_2
-                x_8 = x_24
+                x_8 = x_3
+                x_9 = x_25
                 __blk = 1
                 continue
               }
               case 1: {
+                L.lean_inc(x_6)
                 L.lean_inc(x_5)
-                L.lean_inc(x_4)
-                L.lean_dec(x_2)
-                x_7 = undefined
-                x_8 = x_24
+                L.lean_dec(x_3)
+                x_8 = undefined
+                x_9 = x_25
                 __blk = 1
                 continue
               }
@@ -14203,41 +14203,41 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc(x_1: 
         }
       }
       case 1: {
-        const x_9: Obj = L.lean_ctor_get(x_4, 0)
-        L.lean_inc(x_9)
-        const x_10: Obj = L.lean_ctor_get(x_4, 1)
+        const x_10: Obj = L.lean_ctor_get(x_5, 0)
         L.lean_inc(x_10)
-        L.lean_dec(x_4)
-        const x_11: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_paramValueText(x_10)
-        L.lean_dec(x_10)
-        const x_12: Obj = L.lean_ctor_get(x_11, 0)
-        L.lean_inc(x_12)
-        const x_13: Obj = L.lean_ctor_get(x_11, 1)
-        L.lean_inc(x_13)
+        const x_11: Obj = L.lean_ctor_get(x_5, 1)
+        L.lean_inc(x_11)
+        L.lean_dec(x_5)
+        const x_12: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_paramValueText(x_11)
         L.lean_dec(x_11)
-        const x_14: number = L.lean_ctor_get_u8(x_9, 0)
-        L.lean_dec(x_9)
-        const x_15: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel(x_14)
-        L.lean_inc(x_1)
-        const x_16: Obj = L.lean_ctor(0, 3, 0, 1, x_1, x_15, x_12)
-        const x_17: number = L.lean_unbox(x_13)
-        L.lean_dec(x_13)
-        L.lean_ctor_set_u8(x_16, 0, x_17)
-        const x_18: Obj = 1n
-        const x_19: Obj = L.lean_nat_add(x_1, x_18)
-        L.lean_dec(x_1)
-        const x_20: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go(x_19, x_5)
-        switch (x_8) {
+        const x_13: Obj = L.lean_ctor_get(x_12, 0)
+        L.lean_inc(x_13)
+        const x_14: Obj = L.lean_ctor_get(x_12, 1)
+        L.lean_inc(x_14)
+        L.lean_dec(x_12)
+        const x_15: number = L.lean_ctor_get_u8(x_10, 0)
+        L.lean_dec(x_10)
+        const x_16: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel(x_1, x_15)
+        L.lean_inc(x_2)
+        const x_17: Obj = L.lean_ctor(0, 3, 0, 1, x_2, x_16, x_13)
+        const x_18: number = L.lean_unbox(x_14)
+        L.lean_dec(x_14)
+        L.lean_ctor_set_u8(x_17, 0, x_18)
+        const x_19: Obj = 1n
+        const x_20: Obj = L.lean_nat_add(x_2, x_19)
+        L.lean_dec(x_2)
+        const x_21: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go(x_1, x_20, x_6)
+        switch (x_9) {
           case 0: {
-            L.lean_ctor_set(x_7, 1, x_20)
-            L.lean_ctor_set(x_7, 0, x_16)
-            x_22 = x_7
+            L.lean_ctor_set(x_8, 1, x_21)
+            L.lean_ctor_set(x_8, 0, x_17)
+            x_23 = x_8
             __blk = 2
             continue
           }
           case 1: {
-            const x_23: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_20)
-            x_22 = x_23
+            const x_24: Obj = L.lean_ctor(1, 2, 0, 0, x_17, x_21)
+            x_23 = x_24
             __blk = 2
             continue
           }
@@ -14247,7 +14247,7 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc(x_1: 
         }
       }
       case 2: {
-        return x_22
+        return x_23
       }
       default: {
         return L.lean_internal_panic_unreachable()
@@ -14256,17 +14256,17 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc(x_1: 
   }
 }
 
-function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go(x_1: Obj, x_2: Obj): Obj {
-  return L.lean_trampoline(l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc(x_1, x_2))
+function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go(x_1: number, x_2: Obj, x_3: Obj): Obj {
+  return L.lean_trampoline(l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc(x_1, x_2, x_3))
 }
 
-function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams__tc(x_1: Obj): Obj | L.Bounce {
-  const x_2: Obj = 1n
-  return { tc: 1, f: l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc, a: [x_2, x_1] }
+function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams__tc(x_1: number, x_2: Obj): Obj | L.Bounce {
+  const x_3: Obj = 1n
+  return { tc: 1, f: l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams_go__tc, a: [x_1, x_3, x_2] }
 }
 
-function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams(x_1: Obj): Obj {
-  return L.lean_trampoline(l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams__tc(x_1))
+function l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams(x_1: number, x_2: Obj): Obj {
+  return L.lean_trampoline(l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams__tc(x_1, x_2))
 }
 
 function l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_0(): Obj {
@@ -14275,31 +14275,48 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_0(): Obj {
 }
 
 function l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_1(): Obj {
-  const x_1: Obj = "TEXT"
+  const x_1: Obj = "BIGINT"
   return x_1
 }
 
 function l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_2(): Obj {
+  const x_1: Obj = "TEXT"
+  return x_1
+}
+
+function l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_3(): Obj {
   const x_1: Obj = "INTEGER (Bool)"
   return x_1
 }
 
-function l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel(x_1: number): Obj {
-  switch (x_1) {
+function l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel(x_1: number, x_2: number): Obj {
+  switch (x_2) {
     case 0: {
-      const x_2: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_0()
-      L.lean_inc(x_2)
-      return x_2
+      switch (x_1) {
+        case 0: {
+          const x_3: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_0()
+          L.lean_inc(x_3)
+          return x_3
+        }
+        case 1: {
+          const x_4: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_1()
+          L.lean_inc(x_4)
+          return x_4
+        }
+        default: {
+          throw new Error("no matching case")
+        }
+      }
     }
     case 1: {
-      const x_3: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_1()
-      L.lean_inc(x_3)
-      return x_3
+      const x_5: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_2()
+      L.lean_inc(x_5)
+      return x_5
     }
     case 2: {
-      const x_4: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_2()
-      L.lean_inc(x_4)
-      return x_4
+      const x_6: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel__closed_3()
+      L.lean_inc(x_6)
+      return x_6
     }
     default: {
       throw new Error("no matching case")
@@ -14384,47 +14401,47 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_leanTypeLabel(x_1: Obj): Obj {
   }
 }
 
-function l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCols_spec_0__tc(x_1: Obj, x_2: Obj): Obj | L.Bounce {
-  let x_4!: Obj
+function l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCols_spec_0__tc(x_1: number, x_2: Obj, x_3: Obj): Obj | L.Bounce {
   let x_5!: Obj
   let x_6!: Obj
-  let x_8!: Obj
-  let x_9!: number
-  let x_10!: Obj
-  let x_12!: Obj
-  let x_13!: number
-  let x_15!: number
-  let x_19!: Obj
-  let x_21!: Obj
+  let x_7!: Obj
+  let x_9!: Obj
+  let x_10!: number
+  let x_11!: Obj
+  let x_13!: Obj
+  let x_14!: number
+  let x_16!: number
+  let x_20!: Obj
+  let x_22!: Obj
   let __blk: number = 0
   for (;;) {
     switch (__blk) {
       case 0: {
-        switch (L.lean_tag(x_1)) {
+        switch (L.lean_tag(x_2)) {
           case 0: {
-            return { tc: 1, f: l_List_reverse__redArg__tc, a: [x_2] }
+            return { tc: 1, f: l_List_reverse__redArg__tc, a: [x_3] }
           }
           case 1: {
-            x_4 = L.lean_ctor_get(x_1, 0)
-            L.lean_inc(x_4)
-            x_5 = L.lean_ctor_get(x_4, 1)
+            x_5 = L.lean_ctor_get(x_2, 0)
             L.lean_inc(x_5)
-            x_6 = L.lean_ctor_get(x_1, 1)
-            const x_28: number = L.lean_is_shared(x_1)
-            switch (x_28) {
+            x_6 = L.lean_ctor_get(x_5, 1)
+            L.lean_inc(x_6)
+            x_7 = L.lean_ctor_get(x_2, 1)
+            const x_29: number = L.lean_is_shared(x_2)
+            switch (x_29) {
               case 0: {
-                const x_29: Obj = L.lean_ctor_get(x_1, 0)
-                L.lean_dec(x_29)
-                x_8 = x_1
-                x_9 = x_28
+                const x_30: Obj = L.lean_ctor_get(x_2, 0)
+                L.lean_dec(x_30)
+                x_9 = x_2
+                x_10 = x_29
                 __blk = 1
                 continue
               }
               case 1: {
-                L.lean_inc(x_6)
-                L.lean_dec(x_1)
-                x_8 = undefined
-                x_9 = x_28
+                L.lean_inc(x_7)
+                L.lean_dec(x_2)
+                x_9 = undefined
+                x_10 = x_29
                 __blk = 1
                 continue
               }
@@ -14439,24 +14456,24 @@ function l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCol
         }
       }
       case 1: {
-        x_10 = L.lean_ctor_get(x_4, 0)
-        const x_25: number = L.lean_is_shared(x_4)
-        switch (x_25) {
+        x_11 = L.lean_ctor_get(x_5, 0)
+        const x_26: number = L.lean_is_shared(x_5)
+        switch (x_26) {
           case 0: {
-            const x_26: Obj = L.lean_ctor_get(x_4, 2)
-            L.lean_dec(x_26)
-            const x_27: Obj = L.lean_ctor_get(x_4, 1)
+            const x_27: Obj = L.lean_ctor_get(x_5, 2)
             L.lean_dec(x_27)
-            x_12 = x_4
-            x_13 = x_25
+            const x_28: Obj = L.lean_ctor_get(x_5, 1)
+            L.lean_dec(x_28)
+            x_13 = x_5
+            x_14 = x_26
             __blk = 2
             continue
           }
           case 1: {
-            L.lean_inc(x_10)
-            L.lean_dec(x_4)
-            x_12 = undefined
-            x_13 = x_25
+            L.lean_inc(x_11)
+            L.lean_dec(x_5)
+            x_13 = undefined
+            x_14 = x_26
             __blk = 2
             continue
           }
@@ -14466,22 +14483,22 @@ function l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCol
         }
       }
       case 2: {
-        const x_14: number = L.lean_ctor_get_u8(x_5, 0)
-        x_15 = L.lean_ctor_get_u8(x_5, 1)
-        const x_16: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel(x_14)
-        const x_17: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_leanTypeLabel(x_5)
-        L.lean_dec(x_5)
-        switch (x_13) {
+        const x_15: number = L.lean_ctor_get_u8(x_6, 0)
+        x_16 = L.lean_ctor_get_u8(x_6, 1)
+        const x_17: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_primLabel(x_1, x_15)
+        const x_18: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_leanTypeLabel(x_6)
+        L.lean_dec(x_6)
+        switch (x_14) {
           case 0: {
-            L.lean_ctor_set(x_12, 2, x_17)
-            L.lean_ctor_set(x_12, 1, x_16)
-            x_19 = x_12
+            L.lean_ctor_set(x_13, 2, x_18)
+            L.lean_ctor_set(x_13, 1, x_17)
+            x_20 = x_13
             __blk = 3
             continue
           }
           case 1: {
-            const x_24: Obj = L.lean_ctor(0, 3, 0, 1, x_10, x_16, x_17)
-            x_19 = x_24
+            const x_25: Obj = L.lean_ctor(0, 3, 0, 1, x_11, x_17, x_18)
+            x_20 = x_25
             __blk = 3
             continue
           }
@@ -14491,18 +14508,18 @@ function l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCol
         }
       }
       case 3: {
-        L.lean_ctor_set_u8(x_19, 0, x_15)
-        switch (x_9) {
+        L.lean_ctor_set_u8(x_20, 0, x_16)
+        switch (x_10) {
           case 0: {
-            L.lean_ctor_set(x_8, 1, x_2)
-            L.lean_ctor_set(x_8, 0, x_19)
-            x_21 = x_8
+            L.lean_ctor_set(x_9, 1, x_3)
+            L.lean_ctor_set(x_9, 0, x_20)
+            x_22 = x_9
             __blk = 4
             continue
           }
           case 1: {
-            const x_23: Obj = L.lean_ctor(1, 2, 0, 0, x_19, x_2)
-            x_21 = x_23
+            const x_24: Obj = L.lean_ctor(1, 2, 0, 0, x_20, x_3)
+            x_22 = x_24
             __blk = 4
             continue
           }
@@ -14512,10 +14529,12 @@ function l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCol
         }
       }
       case 4: {
-        const t_1: Obj = x_6
-        const t_2: Obj = x_21
+        const t_1: number = x_1
+        const t_2: Obj = x_7
+        const t_3: Obj = x_22
         x_1 = t_1
         x_2 = t_2
+        x_3 = t_3
         __blk = 0
         continue
       }
@@ -14526,13 +14545,13 @@ function l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCol
   }
 }
 
-function l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols__tc(x_1: Obj): Obj | L.Bounce {
-  const x_2: Obj = 0
-  return { tc: 1, f: l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCols_spec_0__tc, a: [x_1, x_2] }
+function l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols__tc(x_1: number, x_2: Obj): Obj | L.Bounce {
+  const x_3: Obj = 0
+  return { tc: 1, f: l_List_mapTR_loop__at___private_QuillDemo_Api_0_QuillDemo_Api_schemaCols_spec_0__tc, a: [x_1, x_2, x_3] }
 }
 
-function l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols(x_1: Obj): Obj {
-  return L.lean_trampoline(l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols__tc(x_1))
+function l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols(x_1: number, x_2: Obj): Obj {
+  return L.lean_trampoline(l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols__tc(x_1, x_2))
 }
 
 function l_Leanquill_JoinKind_ctorIdx(x_1: number): Obj {
@@ -51942,7 +51961,7 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__tc(x_1: number, x
             const x_8: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_compileErrorText(x_6)
             const x_9: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__closed_0()
             const x_10: Obj = 0
-            const x_11: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols(x_3)
+            const x_11: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols(x_4, x_3)
             const x_12: Obj = 0n
             const x_13: number = 1
             L.lean_inc(x_9)
@@ -52036,17 +52055,17 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__tc(x_1: number, x
       case 2: {
         const x_38: number = 1
         const x_39: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__closed_0()
-        const x_40: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams(x_24)
-        const x_41: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols(x_3)
+        const x_40: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_formatBoundParams(x_4, x_24)
+        const x_41: Obj = l__private_QuillDemo_Api_0_QuillDemo_Api_schemaCols(x_4, x_3)
         const x_42: Obj = l_List_lengthTR__redArg(x_21)
         L.lean_dec(x_21)
         L.lean_inc(x_39)
         const x_43: Obj = L.lean_ctor(0, 5, 0, 6, x_39, x_23, x_40, x_41, x_42)
         L.lean_ctor_set_u8(x_43, 0, x_38)
         L.lean_ctor_set_u8(x_43, 1, x_32)
-        L.lean_ctor_set_u8(x_43, 2, x_35)
-        L.lean_ctor_set_u8(x_43, 3, x_34)
-        L.lean_ctor_set_u8(x_43, 4, x_36)
+        L.lean_ctor_set_u8(x_43, 2, x_36)
+        L.lean_ctor_set_u8(x_43, 3, x_35)
+        L.lean_ctor_set_u8(x_43, 4, x_34)
         L.lean_ctor_set_u8(x_43, 5, x_37)
         return x_43
       }
@@ -52059,18 +52078,18 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__tc(x_1: number, x
         switch (x_50) {
           case 0: {
             const x_51: number = 1
-            x_34 = x_46
+            x_34 = x_47
             x_35 = x_45
-            x_36 = x_47
+            x_36 = x_46
             x_37 = x_51
             __blk = 2
             continue
           }
           case 1: {
             const x_52: number = 0
-            x_34 = x_46
+            x_34 = x_47
             x_35 = x_45
-            x_36 = x_47
+            x_36 = x_46
             x_37 = x_52
             __blk = 2
             continue
@@ -52111,8 +52130,8 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__tc(x_1: number, x
           case 0: {
             L.lean_dec(x_62)
             const x_63: number = 0
-            x_45 = x_54
-            x_46 = x_60
+            x_45 = x_60
+            x_46 = x_54
             x_47 = x_63
             __blk = 3
             continue
@@ -52126,8 +52145,8 @@ function l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__tc(x_1: number, x
             L.lean_dec(x_64)
             const x_66: number = L.lean_string_dec_eq(x_65, x_23)
             L.lean_dec(x_65)
-            x_45 = x_54
-            x_46 = x_60
+            x_45 = x_60
+            x_46 = x_54
             x_47 = x_66
             __blk = 3
             continue
@@ -53868,37 +53887,37 @@ function l_Leanquill_SelectBuilder_where_x39___redArg(x_1: number, x_2: Obj, x_3
 
 function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x_4: number, x_5: number, x_6: Obj, x_7: number, x_8: Obj, x_9: number): Obj | L.Bounce {
   let x_10!: number
-  let x_12!: number
+  let x_12!: Obj
   let x_13!: Obj
   let x_14!: Obj
-  let x_15!: number
-  let x_16!: Obj
-  let x_17!: number
+  let x_15!: Obj
+  let x_16!: number
+  let x_17!: Obj
   let x_18!: Obj
   let x_19!: Obj
-  let x_20!: Obj
+  let x_20!: number
   let x_21!: Obj
   let x_22!: Obj
   let x_23!: Obj
-  let x_24!: Obj
+  let x_24!: number
   let x_25!: Obj
   let x_47!: number
   let x_48!: Obj
-  let x_49!: number
+  let x_49!: Obj
   let x_50!: Obj
   let x_51!: Obj
   let x_52!: Obj
   let x_53!: Obj
-  let x_54!: Obj
+  let x_54!: number
   let x_55!: Obj
   let x_56!: Obj
-  let x_57!: Obj
-  let x_58!: number
+  let x_57!: number
+  let x_58!: Obj
   let x_59!: Obj
-  let x_67!: Obj
+  let x_67!: number
   let x_68!: Obj
   let x_69!: Obj
-  let x_70!: number
+  let x_70!: Obj
   let x_71!: Obj
   let x_72!: Obj
   let x_73!: Obj
@@ -53907,10 +53926,10 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
   let x_76!: Obj
   let x_77!: Obj
   let x_78!: Obj
-  let x_99!: Obj
+  let x_99!: number
   let x_100!: Obj
   let x_101!: Obj
-  let x_102!: number
+  let x_102!: Obj
   let x_103!: Obj
   let x_104!: Obj
   let x_105!: Obj
@@ -53947,42 +53966,42 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
         const x_26: number = 1
         const x_27: Obj = L.lean_ctor(0, 0, 0, 2)
         L.lean_ctor_set_u8(x_27, 0, x_26)
-        L.lean_ctor_set_u8(x_27, 1, x_12)
-        L.lean_inc_n(x_20, 5)
+        L.lean_ctor_set_u8(x_27, 1, x_16)
+        L.lean_inc_n(x_12, 5)
         L.lean_inc(x_27)
-        L.lean_inc(x_19)
-        const x_28: Obj = L.lean_ctor(0, 3, 0, 1, x_19, x_27, x_20)
-        L.lean_ctor_set_u8(x_28, 0, x_17)
+        L.lean_inc(x_15)
+        const x_28: Obj = L.lean_ctor(0, 3, 0, 1, x_15, x_27, x_12)
+        L.lean_ctor_set_u8(x_28, 0, x_20)
         const x_29: Obj = l_QuillDemo_Api_compileSelect__closed_0()
         const x_30: Obj = L.lean_ctor(0, 0, 0, 2)
-        L.lean_ctor_set_u8(x_30, 0, x_15)
+        L.lean_ctor_set_u8(x_30, 0, x_24)
         L.lean_ctor_set_u8(x_30, 1, x_10)
         L.lean_inc(x_30)
         L.lean_inc_n(x_29, 3)
-        const x_31: Obj = L.lean_ctor(0, 3, 0, 1, x_29, x_30, x_20)
-        L.lean_ctor_set_u8(x_31, 0, x_17)
+        const x_31: Obj = L.lean_ctor(0, 3, 0, 1, x_29, x_30, x_12)
+        L.lean_ctor_set_u8(x_31, 0, x_20)
         const x_32: Obj = l_QuillDemo_Api_compileSelect__closed_1()
         L.lean_inc_n(x_32, 2)
-        L.lean_inc_n(x_13, 2)
-        const x_33: Obj = L.lean_ctor(0, 3, 0, 1, x_13, x_32, x_20)
-        L.lean_ctor_set_u8(x_33, 0, x_17)
-        L.lean_inc(x_24)
-        const x_34: Obj = L.lean_ctor(1, 2, 0, 0, x_33, x_24)
+        L.lean_inc_n(x_19, 2)
+        const x_33: Obj = L.lean_ctor(0, 3, 0, 1, x_19, x_32, x_12)
+        L.lean_ctor_set_u8(x_33, 0, x_20)
+        L.lean_inc(x_22)
+        const x_34: Obj = L.lean_ctor(1, 2, 0, 0, x_33, x_22)
         L.lean_inc(x_34)
         const x_35: Obj = L.lean_ctor(1, 2, 0, 0, x_31, x_34)
         L.lean_inc(x_35)
         const x_36: Obj = L.lean_ctor(1, 2, 0, 0, x_28, x_35)
-        L.lean_inc(x_22)
-        L.lean_inc_n(x_16, 2)
-        const x_37: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_7, 14, [x_21, x_16, x_14, x_19, x_27, x_22, x_30, x_13, x_32, x_34, x_29, x_35, x_36])
+        L.lean_inc(x_13)
+        L.lean_inc_n(x_18, 2)
+        const x_37: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_7, 14, [x_14, x_18, x_23, x_15, x_27, x_13, x_30, x_19, x_32, x_34, x_29, x_35, x_36])
         const x_38: Obj = l_Leanquill_SelectBuilder_select__redArg(x_25, x_37)
         L.lean_dec(x_25)
-        const x_39: Obj = l_Leanquill_ColumnDef_int(x_16, x_17, x_20)
-        const x_40: Obj = l_Leanquill_ColumnDef_nullInt(x_29, x_17, x_20)
-        L.lean_inc(x_18)
-        const x_41: Obj = L.lean_ctor(1, 2, 0, 0, x_40, x_18)
-        L.lean_inc(x_23)
-        const x_42: Obj = L.lean_ctor(1, 2, 0, 0, x_23, x_41)
+        const x_39: Obj = l_Leanquill_ColumnDef_int(x_18, x_20, x_12)
+        const x_40: Obj = l_Leanquill_ColumnDef_nullInt(x_29, x_20, x_12)
+        L.lean_inc(x_17)
+        const x_41: Obj = L.lean_ctor(1, 2, 0, 0, x_40, x_17)
+        L.lean_inc(x_21)
+        const x_42: Obj = L.lean_ctor(1, 2, 0, 0, x_21, x_41)
         const x_43: Obj = L.lean_ctor(1, 2, 0, 0, x_39, x_42)
         const x_44: Obj = L.lean_ctor(0, 1, 0, 0, x_38)
         return { tc: 1, f: l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__tc, a: [x_9, x_44, x_43] }
@@ -53991,48 +54010,48 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
         const x_60: number = 0
         const x_61: Obj = L.lean_ctor(0, 0, 0, 2)
         L.lean_ctor_set_u8(x_61, 0, x_60)
-        L.lean_ctor_set_u8(x_61, 1, x_47)
+        L.lean_ctor_set_u8(x_61, 1, x_54)
         L.lean_inc_n(x_61, 2)
-        L.lean_inc(x_56)
-        L.lean_inc(x_53)
-        const x_62: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_1, 4, [x_53, x_56, x_61])
-        const x_63: Obj = l_Leanquill_SelectBuilder_orderBy__redArg(x_61, x_59, x_62, x_58)
+        L.lean_inc(x_55)
+        L.lean_inc(x_51)
+        const x_62: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_1, 4, [x_51, x_55, x_61])
+        const x_63: Obj = l_Leanquill_SelectBuilder_orderBy__redArg(x_61, x_59, x_62, x_57)
         switch (x_7) {
           case 0: {
             L.lean_dec(x_8)
             const x_64: Obj = l_Leanquill_SelectBuilder_limit__redArg(x_63, x_6)
-            x_12 = x_47
-            x_13 = x_52
-            x_14 = x_61
-            x_15 = x_60
-            x_16 = x_56
-            x_17 = x_49
-            x_18 = x_48
-            x_19 = x_50
-            x_20 = x_51
-            x_21 = x_53
-            x_22 = x_54
-            x_23 = x_57
-            x_24 = x_55
+            x_12 = x_49
+            x_13 = x_48
+            x_14 = x_51
+            x_15 = x_52
+            x_16 = x_54
+            x_17 = x_53
+            x_18 = x_55
+            x_19 = x_56
+            x_20 = x_47
+            x_21 = x_58
+            x_22 = x_50
+            x_23 = x_61
+            x_24 = x_60
             x_25 = x_64
             __blk = 1
             continue
           }
           case 1: {
             const x_65: Obj = l_Leanquill_SelectBuilder_limitOffset__redArg(x_63, x_6, x_8)
-            x_12 = x_47
-            x_13 = x_52
-            x_14 = x_61
-            x_15 = x_60
-            x_16 = x_56
-            x_17 = x_49
-            x_18 = x_48
-            x_19 = x_50
-            x_20 = x_51
-            x_21 = x_53
-            x_22 = x_54
-            x_23 = x_57
-            x_24 = x_55
+            x_12 = x_49
+            x_13 = x_48
+            x_14 = x_51
+            x_15 = x_52
+            x_16 = x_54
+            x_17 = x_53
+            x_18 = x_55
+            x_19 = x_56
+            x_20 = x_47
+            x_21 = x_58
+            x_22 = x_50
+            x_23 = x_61
+            x_24 = x_60
             x_25 = x_65
             __blk = 1
             continue
@@ -54049,35 +54068,35 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
         L.lean_ctor_set_u8(x_80, 1, x_3)
         L.lean_inc_n(x_76, 5)
         L.lean_inc(x_80)
-        L.lean_inc(x_68)
-        const x_81: Obj = L.lean_ctor(0, 3, 0, 1, x_68, x_80, x_76)
-        L.lean_ctor_set_u8(x_81, 0, x_70)
+        L.lean_inc(x_77)
+        const x_81: Obj = L.lean_ctor(0, 3, 0, 1, x_77, x_80, x_76)
+        L.lean_ctor_set_u8(x_81, 0, x_67)
         const x_82: Obj = l_QuillDemo_Api_compileSelect__closed_0()
-        L.lean_inc(x_75)
+        L.lean_inc(x_68)
         L.lean_inc_n(x_82, 3)
-        const x_83: Obj = L.lean_ctor(0, 3, 0, 1, x_82, x_75, x_76)
-        L.lean_ctor_set_u8(x_83, 0, x_70)
+        const x_83: Obj = L.lean_ctor(0, 3, 0, 1, x_82, x_68, x_76)
+        L.lean_ctor_set_u8(x_83, 0, x_67)
         const x_84: Obj = l_QuillDemo_Api_compileSelect__closed_1()
         L.lean_inc_n(x_84, 2)
-        L.lean_inc_n(x_77, 2)
-        const x_85: Obj = L.lean_ctor(0, 3, 0, 1, x_77, x_84, x_76)
-        L.lean_ctor_set_u8(x_85, 0, x_70)
-        L.lean_inc(x_72)
-        const x_86: Obj = L.lean_ctor(1, 2, 0, 0, x_85, x_72)
+        L.lean_inc_n(x_70, 2)
+        const x_85: Obj = L.lean_ctor(0, 3, 0, 1, x_70, x_84, x_76)
+        L.lean_ctor_set_u8(x_85, 0, x_67)
+        L.lean_inc(x_74)
+        const x_86: Obj = L.lean_ctor(1, 2, 0, 0, x_85, x_74)
         L.lean_inc(x_86)
         const x_87: Obj = L.lean_ctor(1, 2, 0, 0, x_83, x_86)
         L.lean_inc(x_87)
         const x_88: Obj = L.lean_ctor(1, 2, 0, 0, x_81, x_87)
-        L.lean_inc(x_69)
-        const x_89: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_2, 13, [x_71, x_69, x_75, x_68, x_80, x_67, x_77, x_84, x_86, x_82, x_87, x_88])
+        L.lean_inc(x_72)
+        const x_89: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_2, 13, [x_73, x_72, x_68, x_77, x_80, x_69, x_70, x_84, x_86, x_82, x_87, x_88])
         const x_90: Obj = l_Leanquill_SelectBuilder_select__redArg(x_78, x_89)
         L.lean_dec(x_78)
-        const x_91: Obj = l_Leanquill_ColumnDef_int(x_69, x_70, x_76)
-        const x_92: Obj = l_Leanquill_ColumnDef_int(x_82, x_70, x_76)
-        L.lean_inc(x_74)
-        const x_93: Obj = L.lean_ctor(1, 2, 0, 0, x_92, x_74)
-        L.lean_inc(x_73)
-        const x_94: Obj = L.lean_ctor(1, 2, 0, 0, x_73, x_93)
+        const x_91: Obj = l_Leanquill_ColumnDef_int(x_72, x_67, x_76)
+        const x_92: Obj = l_Leanquill_ColumnDef_int(x_82, x_67, x_76)
+        L.lean_inc(x_71)
+        const x_93: Obj = L.lean_ctor(1, 2, 0, 0, x_92, x_71)
+        L.lean_inc(x_75)
+        const x_94: Obj = L.lean_ctor(1, 2, 0, 0, x_75, x_93)
         const x_95: Obj = L.lean_ctor(1, 2, 0, 0, x_91, x_94)
         const x_96: Obj = L.lean_ctor(0, 1, 0, 0, x_90)
         return { tc: 1, f: l__private_QuillDemo_Api_0_QuillDemo_Api_buildReport__tc, a: [x_9, x_96, x_95] }
@@ -54088,42 +54107,42 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
         L.lean_ctor_set_u8(x_112, 0, x_111)
         L.lean_ctor_set_u8(x_112, 1, x_3)
         L.lean_inc_n(x_112, 2)
-        L.lean_inc(x_101)
         L.lean_inc(x_103)
-        const x_113: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_1, 4, [x_103, x_101, x_112])
+        L.lean_inc(x_105)
+        const x_113: Obj = L.lean_closure(l_QuillDemo_Api_compileSelect__lam_1, 4, [x_105, x_103, x_112])
         const x_114: Obj = l_Leanquill_SelectBuilder_orderBy__redArg(x_112, x_110, x_113, x_108)
         switch (x_7) {
           case 0: {
             L.lean_dec(x_8)
             const x_115: Obj = l_Leanquill_SelectBuilder_limit__redArg(x_114, x_6)
-            x_67 = x_100
-            x_68 = x_99
+            x_67 = x_99
+            x_68 = x_112
             x_69 = x_101
-            x_70 = x_102
-            x_71 = x_103
-            x_72 = x_104
-            x_73 = x_109
-            x_74 = x_105
-            x_75 = x_112
-            x_76 = x_106
-            x_77 = x_107
+            x_70 = x_100
+            x_71 = x_102
+            x_72 = x_103
+            x_73 = x_105
+            x_74 = x_104
+            x_75 = x_109
+            x_76 = x_107
+            x_77 = x_106
             x_78 = x_115
             __blk = 3
             continue
           }
           case 1: {
             const x_116: Obj = l_Leanquill_SelectBuilder_limitOffset__redArg(x_114, x_6, x_8)
-            x_67 = x_100
-            x_68 = x_99
+            x_67 = x_99
+            x_68 = x_112
             x_69 = x_101
-            x_70 = x_102
-            x_71 = x_103
-            x_72 = x_104
-            x_73 = x_109
-            x_74 = x_105
-            x_75 = x_112
-            x_76 = x_106
-            x_77 = x_107
+            x_70 = x_100
+            x_71 = x_102
+            x_72 = x_103
+            x_73 = x_105
+            x_74 = x_104
+            x_75 = x_109
+            x_76 = x_107
+            x_77 = x_106
             x_78 = x_116
             __blk = 3
             continue
@@ -54165,19 +54184,19 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
             const x_138: Obj = l_Leanquill_SelectBuilder_where_x39___redArg(x_3, x_137, x_135)
             switch (x_4) {
               case 0: {
+                L.lean_inc(x_130)
                 L.lean_inc(x_124)
                 L.lean_inc(x_120)
                 L.lean_inc(x_119)
-                L.lean_inc(x_130)
-                x_99 = x_130
-                x_100 = x_119
-                x_101 = x_120
-                x_102 = x_123
-                x_103 = x_124
+                x_99 = x_123
+                x_100 = x_127
+                x_101 = x_119
+                x_102 = x_129
+                x_103 = x_120
                 x_104 = x_128
-                x_105 = x_129
-                x_106 = x_121
-                x_107 = x_127
+                x_105 = x_124
+                x_106 = x_130
+                x_107 = x_121
                 x_108 = x_118
                 x_109 = x_131
                 x_110 = x_138
@@ -54188,19 +54207,19 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
                 const x_139: Obj = l_QuillDemo_Api_compileSelect__closed_4()
                 L.lean_inc(x_139)
                 const x_140: Obj = l_Leanquill_SelectBuilder_where_x39___redArg(x_3, x_138, x_139)
+                L.lean_inc(x_130)
                 L.lean_inc(x_124)
                 L.lean_inc(x_120)
                 L.lean_inc(x_119)
-                L.lean_inc(x_130)
-                x_99 = x_130
-                x_100 = x_119
-                x_101 = x_120
-                x_102 = x_123
-                x_103 = x_124
+                x_99 = x_123
+                x_100 = x_127
+                x_101 = x_119
+                x_102 = x_129
+                x_103 = x_120
                 x_104 = x_128
-                x_105 = x_129
-                x_106 = x_121
-                x_107 = x_127
+                x_105 = x_124
+                x_106 = x_130
+                x_107 = x_121
                 x_108 = x_118
                 x_109 = x_131
                 x_110 = x_140
@@ -54236,20 +54255,20 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
             const x_157: Obj = l_Leanquill_SelectBuilder_where_x39___redArg(x_149, x_156, x_155)
             switch (x_4) {
               case 0: {
-                L.lean_inc(x_145)
                 L.lean_inc(x_150)
-                x_47 = x_149
-                x_48 = x_148
-                x_49 = x_144
-                x_50 = x_150
-                x_51 = x_143
-                x_52 = x_146
-                x_53 = x_145
-                x_54 = x_141
-                x_55 = x_147
-                x_56 = x_142
-                x_57 = x_151
-                x_58 = x_118
+                L.lean_inc(x_145)
+                x_47 = x_144
+                x_48 = x_141
+                x_49 = x_143
+                x_50 = x_147
+                x_51 = x_145
+                x_52 = x_150
+                x_53 = x_148
+                x_54 = x_149
+                x_55 = x_142
+                x_56 = x_146
+                x_57 = x_118
+                x_58 = x_151
                 x_59 = x_157
                 __blk = 2
                 continue
@@ -54258,20 +54277,20 @@ function l_QuillDemo_Api_compileSelect__tc(x_1: Obj, x_2: bigint, x_3: number, x
                 const x_158: Obj = l_QuillDemo_Api_compileSelect__closed_4()
                 L.lean_inc(x_158)
                 const x_159: Obj = l_Leanquill_SelectBuilder_where_x39___redArg(x_149, x_157, x_158)
-                L.lean_inc(x_145)
                 L.lean_inc(x_150)
-                x_47 = x_149
-                x_48 = x_148
-                x_49 = x_144
-                x_50 = x_150
-                x_51 = x_143
-                x_52 = x_146
-                x_53 = x_145
-                x_54 = x_141
-                x_55 = x_147
-                x_56 = x_142
-                x_57 = x_151
-                x_58 = x_118
+                L.lean_inc(x_145)
+                x_47 = x_144
+                x_48 = x_141
+                x_49 = x_143
+                x_50 = x_147
+                x_51 = x_145
+                x_52 = x_150
+                x_53 = x_148
+                x_54 = x_149
+                x_55 = x_142
+                x_56 = x_146
+                x_57 = x_118
+                x_58 = x_151
                 x_59 = x_159
                 __blk = 2
                 continue

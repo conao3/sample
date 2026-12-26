@@ -1,5 +1,5 @@
 // npm fallback for Node 24. Usage: node scripts/build.mjs [demo-name]
-import { execFileSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { copyFileSync, cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,7 +25,7 @@ function filter(path) {
 
 const catalog = JSON.stringify(demos.map(slug => JSON.parse(readFileSync('demos/' + slug + '/about.json', 'utf8'))))
 const selected = target ? [target] : demos
-for (const name of selected) {
+async function build(name) {
   const cwd = 'build/' + name
   rmSync(cwd, { recursive: true, force: true })
   cpSync('demos/' + name, cwd, { recursive: true, filter })
@@ -33,11 +33,27 @@ for (const name of selected) {
   writeFileSync(cwd + '/catalog.json', catalog)
   copyFileSync('site/about.json', cwd + '/site.json')
 
-  const options = { cwd, stdio: 'inherit' }
-  execFileSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], options)
-  execFileSync(process.execPath, ['--test'], options)
-  execFileSync('npm', ['run', 'build'], options)
+  // Demos build at the same time, so keep each one's output together.
+  const output = []
+  const run = (command, ...args) => new Promise((resolve, reject) => {
+    const child = spawn(command, args, { cwd, stdio: target ? 'inherit' : ['ignore', 'pipe', 'pipe'] })
+    child.stdout?.on('data', chunk => output.push(chunk))
+    child.stderr?.on('data', chunk => output.push(chunk))
+    child.on('error', reject)
+    child.on('close', (code, signal) => code === 0 ? resolve()
+      : reject(new Error(name + ': ' + [command, ...args].join(' ') + ' failed (' + (signal ?? code) + ')')))
+  })
+  try {
+    await run('npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund')
+    await run(process.execPath, '--test')
+    await run('npm', 'run', 'build')
+  } finally {
+    if (!target) process.stdout.write('\n== ' + name + ' ==\n' + Buffer.concat(output))
+  }
 }
+
+const failures = (await Promise.allSettled(selected.map(build))).filter(result => result.status === 'rejected')
+if (failures.length) throw new AggregateError(failures.map(result => result.reason), 'Build failed, dist is unchanged')
 
 // Update the web root only once all selected pages have built successfully.
 if (!target) rmSync('dist', { recursive: true, force: true })

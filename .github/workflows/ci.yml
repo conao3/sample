@@ -20,4 +20,4 @@ jobs:
       - name: Check discovery files and social images
         run: nix develop --command node scripts/metadata.mjs --check
       - name: Build isolated pages and run tests
-        run: nix build -L
+        run: nix build -L --max-jobs 8

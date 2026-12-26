@@ -12,6 +12,7 @@ import {
   compileUpsert,
   planMigrationDemo,
 } from './quill-api.ts'
+import { wellFormed } from './text.ts'
 
 function assertLive(res) {
   assert.equal(res.ok, true)
@@ -229,4 +230,19 @@ test('Identifier quoting round-trips quotes and rejects empty or NUL', () => {
 
   assert.equal(checkIdentifier('').valid, false)
   assert.equal(checkIdentifier('a\u0000b').valid, false)
+})
+
+test('lone surrogates are replaced before text reaches the compiler', () => {
+  assert.throws(() => checkIdentifier('a\ud83e'))
+  const fields = wellFormed({ name: 'a\ud83e', other: '\udd8b🦋', flag: true, scenario: 2 })
+  assert.deepEqual(fields, { name: 'a\ufffd', other: '\ufffd🦋', flag: true, scenario: 2 })
+  assert.equal(checkIdentifier(fields.name).roundTripOk, true)
+})
+
+test('integer parameter and column labels follow the dialect', () => {
+  for (const [usePostgres, intType] of [[false, 'INTEGER'], [true, 'BIGINT']]) {
+    const res = compileUpsert('TEA-01', 'Sencha', 12n, 20n, usePostgres)
+    assert.deepEqual(res.params.map(p => p.sqlType), ['TEXT', 'TEXT', intType, intType])
+    assert.deepEqual(res.columns.map(c => c.sqlType), [intType, 'TEXT', 'TEXT', intType])
+  }
 })
