@@ -8,8 +8,8 @@
     "build": "tsc --noEmit && vite build && vite build --ssr entry-server.tsx --outDir dist-ssr && node render.mjs"
   },
   "dependencies": {
-    "leanfran": "0.28.1",
-    "lucide-react": "^1.94.0",
+    "leanfran": "0.31.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-aria-components": "^1.23.0",
     "react-dom": "^19.3.1"
