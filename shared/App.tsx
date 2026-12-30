@@ -1,4 +1,5 @@
 import './common.css'
+import { useEffect } from 'react'
 import { CodeXml } from 'lucide-react'
 import about from './about.json'
 import catalog from './catalog.json'
@@ -13,12 +14,23 @@ const links = [
   ['Sites', 'https://s.conao3.com/sites/'],
   ['GitHub', 'https://github.com/conao3/'],
   ['X', 'https://x.com/conao_3'],
+  ['Privacy Policy', 'https://s.conao3.com/en/privacy/'],
 ]
 const more = <nav className="links" aria-label="More from conao3">
   {links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
 </nav>
 
 export default function App() {
+  useEffect(() => {
+    const ins = document.querySelector<HTMLElement>('ins.adsbygoogle')
+    if (!ins || ins.dataset.adsbygooglePushed === 'true') return
+    ins.dataset.adsbygooglePushed = 'true'
+    try {
+      const target = window as Window & { adsbygoogle?: unknown[] }
+      target.adsbygoogle = target.adsbygoogle || []
+      target.adsbygoogle.push({})
+    } catch {}
+  }, [])
   return <div className="bench">
     <header className="top">
       <a className="brand" href="/"><Mark size={24} />Sample</a>
@@ -51,6 +63,10 @@ export default function App() {
     </nav>
     <main className="main">
       <Demo />
+      <aside className="ad-slot" aria-label="Advertisements">
+        <span className="ad-slot-label">Advertisements</span>
+        <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-client="ca-pub-6967466971667895" data-ad-slot="3754437666" data-ad-format="auto" data-full-width-responsive="true" />
+      </aside>
       <footer className="foot">{more}</footer>
     </main>
   </div>

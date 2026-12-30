@@ -39,6 +39,9 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 `).join('\n') + `\nSitemap: ${base}/sitemap.xml\n`)
 
+publish('ads.txt', `google.com, pub-6967466971667895, DIRECT, f08c47fec0942fa0
+`)
+
 publish('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(page => `  <url><loc>${page.url}</loc></url>`).join('\n')}
@@ -74,6 +77,9 @@ publish('_headers', `/*
   Content-Type: text/plain; charset=utf-8
 
 /robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/ads.txt
   Content-Type: text/plain; charset=utf-8
 
 /sitemap.xml

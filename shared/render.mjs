@@ -22,7 +22,9 @@ function head({ title, description, keyword, url, image, ld }) {
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@conao_3">
-  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...ld }).replaceAll('<', '\\u003c')}</script>`
+  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...ld }).replaceAll('<', '\\u003c')}</script>
+  <meta name="google-adsense-account" content="ca-pub-6967466971667895">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6967466971667895" crossorigin="anonymous"></script>`
 }
 
 const slug = about.name.toLowerCase()
