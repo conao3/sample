@@ -1,4 +1,8 @@
-# sample
+<p align="center"><img src="docs/assets/banner.png" alt="sample: Interactive browser playgrounds for proved Lean 4 libraries" width="880"></p>
+<p align="center"><strong>Interactive browser playgrounds for proved Lean 4 libraries</strong></p>
+<p align="center"><a href="https://github.com/conao3/sample/actions/workflows/ci.yml"><img src="https://github.com/conao3/sample/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/sample" alt="License: Apache-2.0"></a> <a href="https://github.com/conao3/sample/stargazers"><img src="https://img.shields.io/github/stars/conao3/sample?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="#quick-start">Quick start</a> | <a href="#live-examples">Live examples</a> | <a href="#architecture">Architecture</a> | <a href="#license">License</a> | <a href="https://sample.conao3.com/">Live site</a></p>
+<h1>sample</h1>
 
 Trying formally verified Lean 4 libraries usually means installing a full Lean toolchain and building each project from source. `sample` hosts five browser-only interactive playgrounds at [sample.conao3.com](https://sample.conao3.com/) where each page executes the proved Lean 4 code compiled to TypeScript (`leanfran`) or WebAssembly directly in your browser.
 
